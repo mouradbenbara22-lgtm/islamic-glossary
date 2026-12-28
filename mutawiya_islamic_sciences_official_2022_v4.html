@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مطوية المصطلحات الشاملة في العلوم الإسلامية | وفق التدرجات الرسمية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --text: #1f2937;
+      --muted: #4b5563;
+      --border: #e5e7eb;
+      --primary: #0d5c46;
+      --primary-light: #e6f4ef;
+      --gold: #c6922c;
+      --gold-light: #fcf6e8;
+      --y1: #0f6b50;
+      --y1-bg: #e7f6f1;
+      --y2: #0e5a8a;
+      --y2-bg: #e8f3fa;
+      --y3: #8b2d3b;
+      --y3-bg: #faeaec;
+      --yh: #6d4c1c;
+      --yh-bg: #fdf4e3;
+      --yp: #0f3d56;
+      --yp-bg: #e6eef4;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --radius: 16px;
+      --font-scale: 1;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Tajawal', 'Segoe UI', Tahoma, sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(198, 146, 44, 0.11), transparent 32%),
+        radial-gradient(circle at bottom left, rgba(13, 92, 70, 0.09), transparent 35%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      font-size: calc(16px * var(--font-scale));
+      min-height: 100vh;
+    }
+
+    .container { max-width: 1220px; margin: 0 auto; padding: 18px 14px 48px; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #0b4636 0%, #0d5c46 55%, #114b5f 100%);
+      color: #fff;
+      border-radius: 22px;
+      padding: 26px 22px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+      border-bottom: 5px solid var(--gold);
+      margin-bottom: 18px;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        repeating-linear-gradient(45deg, rgba(255,255,255,0.03) 0, rgba(255,255,255,0.03) 2px, transparent 2px, transparent 18px),
+        repeating-linear-gradient(-45deg, rgba(255,255,255,0.03) 0, rgba(255,255,255,0.03) 2px, transparent 2px, transparent 18px);
+      pointer-events: none;
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .hero h1 {
+      font-family: 'Amiri', 'Tajawal', serif;
+      font-size: calc(2rem * var(--font-scale));
+      line-height: 1.3;
+      margin-bottom: 6px;
+      color: #fffdf7;
+    }
+    .hero p { font-size: calc(0.98rem * var(--font-scale)); color: rgba(255,255,255,0.92); max-width: 740px; }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .hero-badge {
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.24);
+      color: #fef3c7;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.84em;
+      font-weight: 700;
+    }
+    .progress-box {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 16px;
+      padding: 14px 18px;
+      min-width: 215px;
+      text-align: center;
+      backdrop-filter: blur(4px);
+    }
+    .progress-box .label { font-size: 0.86em; opacity: 0.92; margin-bottom: 2px; }
+    .progress-box .count { font-size: 1.45em; font-weight: 800; color: #fde68a; }
+    .progress-track { width: 100%; height: 8px; background: rgba(255,255,255,0.22); border-radius: 999px; margin-top: 8px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #f59e0b, #fde047); border-radius: 999px; transition: width 0.35s ease; }
+
+    /* Controls */
+    .controls {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 15px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      border: 1px solid var(--border);
+    }
+    .controls-top { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 7px; }
+    .tab-btn {
+      border: 1.5px solid var(--border);
+      background: #f9fafb;
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.92em;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .tab-btn:hover { transform: translateY(-1px); border-color: var(--primary); }
+    .tab-btn.active[data-year="all"] { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .tab-btn.active[data-year="1"] { background: var(--y1); color: #fff; border-color: var(--y1); }
+    .tab-btn.active[data-year="2"] { background: var(--y2); color: #fff; border-color: var(--y2); }
+    .tab-btn.active[data-year="3"] { background: var(--y3); color: #fff; border-color: var(--y3); }
+    .tab-btn.active[data-year="h"] { background: var(--yh); color: #fff; border-color: var(--yh); }
+    .tab-btn.active[data-year="p"] { background: var(--yp); color: #fff; border-color: var(--yp); }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+    .action-btn {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.88em;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .action-btn:hover { background: var(--gold-light); border-color: var(--gold); }
+    .action-btn.primary { background: var(--gold); color: #fff; border-color: var(--gold); }
+    .action-btn.primary:hover { filter: brightness(0.95); }
+    .action-btn.teacher { background: linear-gradient(135deg, #0d5c46, #1171ab); color: #fff; border-color: transparent; }
+    .action-btn.teacher:hover { filter: brightness(1.06); }
+    .action-btn.danger { background: #dc2626; color: #fff; border-color: #dc2626; }
+
+    .search-row { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; }
+    .search-input {
+      flex: 1;
+      min-width: 240px;
+      padding: 10px 15px;
+      border-radius: 12px;
+      border: 1.5px solid #d1d5db;
+      font-family: inherit;
+      font-size: 0.96em;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(13,92,70,0.14); }
+    .filter-chip {
+      padding: 8px 13px;
+      border-radius: 12px;
+      border: 1.5px dashed #d1d5db;
+      background: #fff;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.86em;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .filter-chip.active { background: var(--primary-light); color: var(--primary); border-style: solid; border-color: var(--primary); }
+
+    /* Sections & Cards */
+    .year-section { margin-bottom: 26px; }
+    .year-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 11px 18px;
+      border-radius: 14px;
+      margin-bottom: 14px;
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+    }
+    .year-header.y1 { background: linear-gradient(90deg, #0b533e, #12805e); }
+    .year-header.y2 { background: linear-gradient(90deg, #0a486f, #1171ab); }
+    .year-header.y3 { background: linear-gradient(90deg, #6f222e, #a13545); }
+    .year-header.yh { background: linear-gradient(90deg, #5c3d12, #9e6d24); }
+    .year-header.yp { background: linear-gradient(90deg, #0f3d56, #1a5c7e); }
+    .year-header h2 { font-size: 1.2em; font-weight: 800; }
+    .year-header span { font-size: 0.88em; background: rgba(255,255,255,0.16); padding: 3px 12px; border-radius: 999px; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 15px; }
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 16px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 14px rgba(15,23,42,0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      border-top: 5px solid var(--primary);
+    }
+    .card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(15,23,42,0.09); }
+    .card.y1 { border-top-color: var(--y1); }
+    .card.y2 { border-top-color: var(--y2); }
+    .card.y3 { border-top-color: var(--y3); }
+    .card.yh { border-top-color: var(--yh); }
+    .card.yp { border-top-color: var(--yp); }
+    .card.learned { background: #f8fffa; border-color: #86efac; }
+
+    .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .card-meta { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+    .tag { font-size: 0.76em; font-weight: 700; padding: 2px 9px; border-radius: 999px; }
+    .tag.y1 { background: var(--y1-bg); color: var(--y1); }
+    .tag.y2 { background: var(--y2-bg); color: var(--y2); }
+    .tag.y3 { background: var(--y3-bg); color: var(--y3); }
+    .tag.yh { background: var(--yh-bg); color: var(--yh); }
+    .tag.yp { background: var(--yp-bg); color: var(--yp); }
+    .tag.axis { background: var(--gold-light); color: #92660f; }
+    .teacher-badge { background: #e0f2fe; color: #0369a1; font-size: 0.72em; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+
+    .learn-btn {
+      border: 1.5px solid #d1d5db;
+      background: #fff;
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-family: inherit;
+      font-size: 0.76em;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .learn-btn.done { background: #16a34a; color: #fff; border-color: #16a34a; }
+    .del-btn {
+      border: 1px solid #fecaca;
+      background: #fef2f2;
+      color: #b91c1c;
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-family: inherit;
+      font-size: 0.74em;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .del-btn:hover { background: #fee2e2; }
+
+    .symbol-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #5c3d12, #9e6d24);
+      color: #fef3c7;
+      font-family: 'Amiri', 'Tajawal', serif;
+      font-size: 1.02em;
+      font-weight: 700;
+      padding: 1px 10px;
+      border-radius: 8px;
+      margin-left: 6px;
+    }
+
+    .card h3 { font-size: 1.12em; font-weight: 800; color: #111827; line-height: 1.4; }
+    .card .def { color: #374151; font-size: 0.94em; }
+    .card .rule-box {
+      background: #f9fafb;
+      border-right: 4px solid var(--gold);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 0.9em;
+      color: #1f2937;
+      margin-top: auto;
+    }
+    .card .rule-box strong { color: #92660f; }
+
+    .empty-state {
+      text-align: center;
+      padding: 44px 18px;
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px dashed #cbd5e1;
+      color: var(--muted);
+      display: none;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15,23,42,0.58);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+      backdrop-filter: blur(3px);
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 20px;
+      max-width: 580px;
+      width: 100%;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.25);
+      border-top: 6px solid var(--gold);
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .modal-head h3 { font-size: 1.2em; color: var(--primary); }
+    .close-btn { background: #f3f4f6; border: none; width: 32px; height: 32px; border-radius: 50%; font-size: 1.1em; font-weight: 800; cursor: pointer; }
+
+    .quiz-card { background: #faf8f5; border: 1.5px solid #e5e7eb; border-radius: 16px; padding: 18px; text-align: center; margin-bottom: 14px; }
+    .quiz-q { font-size: 1.18em; font-weight: 800; color: #111827; margin: 10px 0; }
+    .quiz-answer { display: none; text-align: right; margin-top: 12px; padding-top: 12px; border-top: 1px dashed #cbd5e1; font-size: 0.94em; color: #374151; }
+    .quiz-answer.show { display: block; }
+    .modal-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+
+    .form-group { margin-bottom: 11px; text-align: right; }
+    .form-group label { display: block; font-weight: 700; font-size: 0.88em; margin-bottom: 4px; color: #374151; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; padding: 9px 12px; border: 1.5px solid #d1d5db; border-radius: 10px; font-family: inherit; font-size: 0.93em; outline: none;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      border-color: var(--primary); box-shadow: 0 0 0 3px rgba(13,92,70,0.12);
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.88em;
+      font-weight: 700;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.22);
+      z-index: 1200;
+      display: none;
+    }
+    .toast.show { display: block; }
+
+    footer {
+      margin-top: 30px;
+      text-align: center;
+      padding: 14px;
+      background: var(--surface);
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9em;
+    }
+    footer strong { color: var(--primary); }
+
+    @media print {
+      @page { size: A4 portrait; margin: 9mm; }
+      body { background: #fff !important; font-size: 10.5px !important; line-height: 1.4 !important; }
+      .container { max-width: 100%; padding: 0; }
+      .controls, .progress-box, .learn-btn, .del-btn, .modal-backdrop, .toast { display: none !important; }
+      .hero { padding: 12px 16px; border-radius: 10px; margin-bottom: 10px; box-shadow: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .year-header { padding: 6px 12px; margin-bottom: 7px; border-radius: 8px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .grid { grid-template-columns: repeat(2, 1fr) !important; gap: 7px !important; }
+      .card { break-inside: avoid; padding: 9px; box-shadow: none; border-radius: 8px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      footer { margin-top: 10px; padding: 6px; border-radius: 8px; }
+    }
+
+    @media (max-width: 640px) {
+      .grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 1.5em; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="hero-inner">
+        <div>
+          <h1>مطوية المصطلحات الشاملة في العلوم الإسلامية</h1>
+          <p>دليل تفاعلي رسمي مضبوط حرفياً وفق <strong>التدرجات السنوية لوزارة التربية الوطنية (سبتمبر 2022)</strong> للسنوات الأولى (ج م آ + ج م ع ت)، الثانية، والثالثة ثانوي، مع رموز واختصارات كتب الحديث عند المحدثين، وقسم خاص بـ <strong>مصطلحات المنهاج والتربية للأساتذة</strong>.</p>
+          <div class="badge-row">
+            <span class="hero-badge">الموسم الدراسي 2026–2027</span>
+            <span class="hero-badge">المرجعية المالكية المعتمدة</span>
+            <span class="hero-badge">1 / 2 / 3 ثانوي – جميع الشعب</span>
+            <span class="hero-badge">رموز واختصارات المحدثين</span>
+          </div>
+        </div>
+        <div class="progress-box">
+          <div class="label">تقدّم الحفظ والمراجعة</div>
+          <div class="count" id="progressText">0 / 0</div>
+          <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        </div>
+      </div>
+    </header>
+
+    <section class="controls">
+      <div class="controls-top">
+        <div class="tabs" id="yearTabs">
+          <button class="tab-btn active" data-year="all">جميع السنوات</button>
+          <button class="tab-btn" data-year="1">1 ثانوي (آداب + علوم)</button>
+          <button class="tab-btn" data-year="2">2 ثانوي (جميع الشعب)</button>
+          <button class="tab-btn" data-year="3">3 ثانوي (بكالوريا)</button>
+          <button class="tab-btn" data-year="h">اختصارات كتب الحديث</button>
+          <button class="tab-btn" data-year="p">مصطلحات المنهاج للأساتذة</button>
+        </div>
+        <div class="actions">
+          <button class="action-btn" id="fontDown" title="تصغير الخط">A-</button>
+          <button class="action-btn" id="fontUp" title="تكبير الخط">A+</button>
+          <button class="action-btn teacher" id="openTeacherModal">+ إضافة مصطلح (للأساتذة)</button>
+          <button class="action-btn primary" id="openQuiz">اختبر نفسك</button>
+          <button class="action-btn" onclick="window.print()">طباعة / PDF</button>
+        </div>
+      </div>
+      <div class="search-row">
+        <input type="text" id="searchInput" class="search-input" placeholder="ابحث عن مصطلح، تعريف رسمي، ضابط، أو رمز حديثي (مثل: الربا، القياس، خ، م، متفق عليه)..." />
+        <button class="filter-chip" id="onlyUnlearned">غير المحفوظة فقط</button>
+        <button class="filter-chip" id="resetProgress">إعادة التعيين</button>
+      </div>
+    </section>
+
+    <main id="contentArea"></main>
+
+    <div class="empty-state" id="emptyState">
+      <h3>لا توجد نتائج مطابقة</h3>
+      <p>جرّب كتابة كلمة بحث أخرى أو تغيير فلتر السنة الدراسية.</p>
+    </div>
+
+    <footer>
+      <strong>من إعداد الأستاذ: مراد بن بارة</strong> — ثانوية توفيق بوعتورة، الأبيار، الجزائر وسط | مطوية تفاعلية مضبوطة وفق التدرجات السنوية الرسمية (سبتمبر 2022)
+    </footer>
+  </div>
+
+  <!-- Quiz Modal -->
+  <div class="modal-backdrop" id="quizModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>مراجعة سريعة (بطاقة استذكار)</h3>
+        <button class="close-btn" id="closeQuiz">×</button>
+      </div>
+      <div class="quiz-card">
+        <span class="tag axis" id="quizMeta">السنة الثالثة ثانوي</span>
+        <div class="quiz-q" id="quizTerm">المصطلح</div>
+        <div class="quiz-answer" id="quizAnswer"></div>
+      </div>
+      <div class="modal-actions">
+        <button class="action-btn primary" id="revealAnswer">إظهار الشرح والضابط</button>
+        <button class="action-btn" id="nextQuiz">مصطلح عشوائي آخر</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Teacher Add Modal -->
+  <div class="modal-backdrop" id="teacherModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>إضافة مصطلح أو رمز جديد (للأساتذة)</h3>
+        <button class="close-btn" id="closeTeacherModal">×</button>
+      </div>
+      <form id="teacherForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="tYear">القسم / السنة</label>
+            <select id="tYear" required>
+              <option value="1">السنة الأولى ثانوي</option>
+              <option value="2">السنة الثانية ثانوي</option>
+              <option value="3" selected>السنة الثالثة ثانوي (بكالوريا)</option>
+              <option value="h">رموز واختصارات كتب الحديث</option>
+              <option value="p">مصطلحات المنهاج للأساتذة</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="tAxis">المحور / المجال</label>
+            <input type="text" id="tAxis" placeholder="مثال: العقيدة والفكر" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="tTerm">المصطلح / عنوان الكتاب</label>
+            <input type="text" id="tTerm" placeholder="مثال: القياس" required />
+          </div>
+          <div class="form-group">
+            <label for="tSymbol">الرمز (اختياري لكتب الحديث)</label>
+            <input type="text" id="tSymbol" placeholder="مثال: خ / م / د" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="tDef">التعريف الرسمي / الشرح</label>
+          <textarea id="tDef" rows="2" placeholder="اكتب تعريفاً واضحاً ومضبوطاً..." required></textarea>
+        </div>
+        <div class="form-group">
+          <label for="tRule">الضابط / التوجيه البيداغوجي</label>
+          <textarea id="tRule" rows="2" placeholder="أهم ضابط منهجي أو ملاحظة امتحانية..." required></textarea>
+        </div>
+        <div class="form-group">
+          <label for="tAuthor">اسم الأستاذ المُضيف (اختياري)</label>
+          <input type="text" id="tAuthor" placeholder="مثال: أ. مراد بن بارة" />
+        </div>
+        <div class="modal-actions">
+          <button type="submit" class="action-btn teacher">حفظ وإضافة مباشرة</button>
+          <button type="button" class="action-btn" id="exportJsonBtn">تصدير الإضافات (JSON)</button>
+          <button type="button" class="action-btn" id="importJsonBtn">استيراد ملف</button>
+          <input type="file" id="importFileInput" accept=".json" style="display:none" />
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Confirm Modal -->
+  <div class="modal-backdrop" id="confirmModal">
+    <div class="modal" style="max-width:420px; text-align:center;">
+      <div class="modal-head">
+        <h3>تأكيد الإجراء</h3>
+        <button class="close-btn" id="closeConfirm">×</button>
+      </div>
+      <p id="confirmMessage" style="margin-bottom:18px; color:#374151; font-weight:600;"></p>
+      <div class="modal-actions">
+        <button class="action-btn danger" id="confirmYes">نعم، تأكيد</button>
+        <button class="action-btn" id="confirmNo">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const glossaryData = [
+      // ===================== 1 ثانوي (مصطلحات مفردة دقيقة) =====================
+      { id:"y1-1", year:"1", axis:"توجيهات تربوية", term:"المفهوم", def:"الفكرة التي تتكون في ذهن الإنسان نتيجة للخبرات المكتسبة بشكل متتالٍ.", rule:"يختلف عن التعريف في أنه تصور ذهني عام يتشكل من الخبرات." },
+      { id:"y1-2", year:"1", axis:"توجيهات تربوية", term:"التعريف", def:"تقديم المعلومات عن شيء معين بذكر مختلف خصائصه.", rule:"يُضبط في الامتحانات بالتفريق بين المعنى اللغوي والمعنى الاصطلاحي." },
+      { id:"y1-3", year:"1", axis:"توجيهات تربوية", term:"المعنى الإجمالي", def:"معرفة التفسير إجمالاً من غير خوض في التفصيلات، ولا غوص في أعماق المطولات؛ فهو يذكر المعنى العام للآيات أو الحديث.", rule:"الإجمال عكس التفصيل، ولا يقف عند كل لفظ منفرداً." },
+      { id:"y1-4", year:"1", axis:"توجيهات تربوية", term:"الأحكام الشرعية (جمع حكم)", def:"ما يُستنبط من النصوص الشرعية ولا يخرج عن الأحكام التكليفية الخمسة: الواجب، المندوب (المستحب)، الحرام، المكروه، والمباح.", rule:"يبدأ عادة بلفظ تكليفي مثل: وجوب، تحريم، استحباب، كراهة، إباحة." },
+      { id:"y1-5", year:"1", axis:"توجيهات تربوية", term:"الفوائد (جمع فائدة)", def:"كل ما يعود على العبد من خير يستفيده من النص الشرعي (كالعلم والحكمة والعبرة).", rule:"بين الأحكام والفوائد عموم وخصوص؛ فكل حكم فائدة وليس كل فائدة حكماً." },
+      { id:"y1-6", year:"1", axis:"توجيهات تربوية", term:"السند (النص المعتمد)", def:"النص الشرعي (آية قرآنية أو حديث نبوي) أو القول الموثق الذي يُبنى عليه الدرس أو الوضعية التعليمية.", rule:"في علم الحديث: السند هو سلسلة الرواة الموصلة إلى المتن." },
+      { id:"y1-7", year:"1", axis:"توجيهات تربوية", term:"الشاهد", def:"الدليل النقلي الجزئي (آية أو جزء من حديث أو أثر) يُؤتى به لإثبات حكم أو عنصر أو معنى محدد داخل الدرس أو الإجابة.", rule:"يُكتب الشاهد مضبوطاً كما ورد في السند أو الكتاب المعتمد (وفق رواية ورش للقرآن)." },
+      { id:"y1-8", year:"1", axis:"الفقه وأصوله", term:"مصادر التشريع الإسلامي", def:"لغةً: جمع مصدر، وهو الموضع الذي يصدر عنه الشيء. اصطلاحاً: الأدلة التي تستخرج منها الأحكام الشرعية.", rule:"تُقسم إلى أصلية (متفق عليها) وتبعية (اجتهادية)." },
+      { id:"y1-9", year:"1", axis:"الفقه وأصوله", term:"القرآن الكريم", def:"لغةً: مصدر مشتق من قرأ؛ يقال: قرأ قراءة وقرآناً. اصطلاحاً: كلام الله تعالى المنزل على نبيه محمد ﷺ، المعجز بلفظه ومعناه، المتعبد بتلاوته، المنقول إلينا بالتواتر، المكتوب في المصاحف.", rule:"من خصائصه: متواتر محفوظ من التحريف، متعبد بتلاوته، خاتم الكتب والمهيمن عليها، معجز لفظاً ومعنى." },
+      { id:"y1-10", year:"1", axis:"علوم القرآن (آداب)", term:"الوحي", def:"لغةً: الإشارة، والكتابة، والرسالة، والإلهام، والكلام الخفي. اصطلاحاً: إعلام الله أنبياءه بما يريد أن يبلغه إليهم من شرع أو كتاب بواسطة أو غير واسطة.", rule:"طريق نزول القرآن الكريم إلى النبي ﷺ." },
+      { id:"y1-11", year:"1", axis:"علوم القرآن (آداب)", term:"القرآن المكي", def:"ما نزل من القرآن الكريم قبل الهجرة وإن كان نزوله بغير مكة.", rule:"من خصائصه: تقرير التوحيد، الرد على المشركين، قصص الأنبياء والأمم." },
+      { id:"y1-12", year:"1", axis:"علوم القرآن (آداب)", term:"القرآن المدني", def:"ما نزل من القرآن الكريم بعد الهجرة وإن كان نزوله بمكة.", rule:"من خصائصه: تفصيل تشريع الأحكام، فضح المنافقين، مناقشة أهل الكتاب." },
+      { id:"y1-13", year:"1", axis:"علوم القرآن (آداب)", term:"جمع القرآن الكريم", def:"كتابة آيات القرآن الكريم وسوره بالترتيب الذي ذكره الرسول ﷺ مجموعة في مصحف واحد.", rule:"يطلق على معنيين: الحفظ في الصدور، والكتابة في السطور. وتميز جمع عثمان بنسخ الصحف في مصحف واحد." },
+      { id:"y1-14", year:"1", axis:"علوم القرآن", term:"علم التجويد", def:"لغةً: التحسين والإتقان. اصطلاحاً: علم موضوعه دراسة قوانين تلاوة القرآن الكريم وكيفية النطق بكلماته، وذلك بإعطاء الحروف حقها ومستحقها.", rule:"في الانتقال بين السور عند ورش: ترك البسملة مقدم على إثباتها، والسكت مقدم على الوصل." },
+      { id:"y1-15", year:"1", axis:"علوم القرآن", term:"النون الساكنة", def:"النون الخالية من الحركة، وتكون وسطاً وطرفاً، وتثبت لفظاً وخطاً، ووصلاً ووقفاً.", rule:"تنبيه التدرجات: الصواب أن يُقال (القلب) وليس (الإقلاب) لأنه مصدر الفعل الثلاثي قلب." },
+      { id:"y1-16", year:"1", axis:"علوم القرآن", term:"التنوين", def:"نون ساكنة زائدة تلحق أواخر الاسم لفظاً وتفارقه خطاً (منطوقة لا مكتوبة).", rule:"له نفس أحكام النون الساكنة الأربعة: الإظهار، الإدغام، القلب، الإخفاء." },
+      { id:"y1-17", year:"1", axis:"علوم القرآن", term:"الميم الساكنة", def:"الميم الخالية من الحركة، ويكون سكونها ثابتاً في الوصل والوقف، وتقع في الاسم والفعل والحرف متوسطة أو متطرفة.", rule:"أحكامها: الإدغام الشفوي، الإخفاء الشفوي، الإظهار الشفوي." },
+      { id:"y1-18", year:"1", axis:"العقيدة والفكر (آداب)", term:"التأدب مع الله تعالى", def:"أن تصون معاملتك مع الله عن أن يشوبها نقص، وأن تصون قلبك عن أن يلتفت إلى غيره، وإرادتك عن أن تتعلق بما لا يرضيه (القيام بدينه ظاهراً وباطناً).", rule:"يُفرّق بين سوء الأدب مع الله (كترك الصبر) وبين ما هو كفر وشرك." },
+      { id:"y1-19", year:"1", axis:"الفقه وأصوله", term:"الحكم الشرعي", def:"لغةً: القضاء والمنع. اصطلاحاً: خطاب الله تعالى المتعلق بأفعال المكلفين اقتضاءً أو تخييراً أو وضعاً.", rule:"ينقسم إلى حكم تكليفي وحكم وضعي." },
+      { id:"y1-20", year:"1", axis:"الفقه وأصوله", term:"الحكم التكليفي", def:"لغةً: من الإلزام الشرعي. اصطلاحاً: خطاب الله المتعلق بأفعال المكلفين طلباً أو تخييراً.", rule:"يُعتمد تقسيم الجمهور الخماسي: الواجب، المندوب، الحرام، المكروه، المباح." },
+      { id:"y1-21", year:"1", axis:"الفقه وأصوله", term:"الحكم الوضعي", def:"لغةً: من الإسقاط والترك. اصطلاحاً: خطاب الله تعالى المتعلق بجعل الأشياء سبباً أو شرطاً أو مانعاً أو صحة أو بطلاناً أو عزيمة أو رخصة.", rule:"حصر الإمام الشاطبي أقسامه في سبعة أنواع في كتاب (الموافقات)." },
+      // --- تفصيل الأحكام التكليفية الخمسة (الجمهور) ---
+      { id:"y1-21a", year:"1", axis:"الأحكام التكليفية", term:"الواجب (الفرض)", def:"ما طلب الشارع فعله طلباً جازماً؛ بحيث يُثاب فاعله امتثالاً ويُعاقب تاركه.", rule:"أمثلة مما دُرس: الصلاة، الصيام، الزكاة، الحج، برّ الوالدين، والوفاء بالعقود." },
+      { id:"y1-21b", year:"1", axis:"الأحكام التكليفية", term:"المندوب (المستحب)", def:"ما طلب الشارع فعله طلباً غير جازم؛ بحيث يُثاب فاعله امتثالاً ولا يُعاقب تاركه.", rule:"أمثلة مما دُرس: سنن الصلاة المؤكدة، صلاة العيدين، صيام التطوع، والوقف، والكفالة." },
+      { id:"y1-21c", year:"1", axis:"الأحكام التكليفية", term:"الحرام (المحظور)", def:"ما طلب الشارع تركه طلباً جازماً؛ بحيث يُثاب تاركه امتثالاً ويُعاقب فاعله.", rule:"أمثلة مما دُرس: الربا، الزنا، السرقة، القتل العمد، الغيبة، الكذب، والتبني." },
+      { id:"y1-21d", year:"1", axis:"الأحكام التكليفية", term:"المكروه", def:"ما طلب الشارع تركه طلباً غير جازم؛ بحيث يُثاب تاركه امتثالاً ولا يُعاقب فاعله.", rule:"أمثلة مما دُرس: صيام يوم عرفة للحاج عند المالكية، أو الطلاق لغير حاجة راجحة (في بعض أحواله)." },
+      { id:"y1-21e", year:"1", axis:"الأحكام التكليفية", term:"المباح (الجائز)", def:"ما خيّر الشارع المكلف بين فعله وتركه؛ فلا ثواب ولا عقاب على ذات الفعل أو الترك.", rule:"أمثلة مما دُرس: الأكل والشرب الحلال، النوم، والبيع والشراء المشروع (كالمرابحة والتقسيط)." },
+      // --- تفصيل الأحكام الوضعية السبعة (تقسيم الشاطبي) ---
+      { id:"y1-21f", year:"1", axis:"الأحكام الوضعية", term:"السبب", def:"ما يلزم من وجوده الوجود، ومن عدمه العدم لذاته.", rule:"أمثلة مما دُرس: دخول وقت الصلاة سبب لوجوبها، ورؤية هلال رمضان سبب لوجوب الصيام، وعقد الزواج سبب للنسب." },
+      { id:"y1-21g", year:"1", axis:"الأحكام الوضعية", term:"الشرط", def:"ما يلزم من عدمه العدم، ولا يلزم من وجوده وجود ولا عدم لذاته.", rule:"أمثلة مما دُرس: الطهارة شرط لصحة الصلاة، واستقبال القبلة، وبلوغ النصاب في الزكاة." },
+      { id:"y1-21h", year:"1", axis:"الأحكام الوضعية", term:"المانع", def:"ما يلزم من وجوده العدم، ولا يلزم من عدمه وجود ولا عدم لذاته.", rule:"أمثلة مما دُرس: الحدث مانع من صحة الصلاة، والحيض والنفاس مانعان من وجوبها وصحتها، والقتل العمد مانع من الميراث." },
+      { id:"y1-21i", year:"1", axis:"الأحكام الوضعية", term:"الصحة", def:"موافقة الفعل للشرع باستيفاء أركانه وشروطه وانتفاء موانعه، وترتب آثاره عليه.", rule:"أمثلة مما دُرس: صلاة مستوفية للطهارة والوقت والأركان تُعدّ صحيحة وتبرأ بها الذمة." },
+      { id:"y1-21j", year:"1", axis:"الأحكام الوضعية", term:"البطلان (الفساد)", def:"مخالفة الفعل للشرع باختلال ركن أو شرط أو وجود مانع، وعدم ترتب آثاره عليه.", rule:"أمثلة مما دُرس: الصلاة بدون وضوء باطلة، ونكاح المحرمات باطل." },
+      { id:"y1-21k", year:"1", axis:"الأحكام الوضعية", term:"العزيمة", def:"ما شرعه الله أصالةً من الأحكام الكلية المبتدأة لجميع المكلفين في الأحوال العادية.", rule:"أمثلة مما دُرس: وجوب الصلاة أربع ركعات، وجوب الصيام في رمضان، وتحريم الميتة." },
+      { id:"y1-21l", year:"1", axis:"الأحكام الوضعية", term:"الرخصة", def:"ما شرعه الله من الأحكام تخفيفاً عن المكلفين لعذر مشقّ، مع بقاء سبب الحكم الأصلي.", rule:"أمثلة مما دُرس: الفطر للمريض والمسافر، التيمم عند عدم الماء أو العجز، وقصر الصلاة في السفر." },
+      { id:"y1-22", year:"1", axis:"الفقه وأصوله", term:"العبادة", def:"اسم جامع لكل ما يحبه الله ويرضاه من الأقوال والأعمال الباطنة والظاهرة (كالخوف، الخشية، التوكل، الصلاة، الزكاة، الصيام...).", rule:"تشمل أعمال القلوب والجوارح." },
+      { id:"y1-23", year:"1", axis:"العبادات", term:"الصلاة", def:"لغةً: الدعاء. اصطلاحاً: التعبد لله تعالى بأقوال وأفعال مخصوصة، مفتتحة بالتكبير، مختتمة بالتسليم.", rule:"شروط الوجوب (2)، الصحة (4)، الوجوب والصحة معاً (6). الفرائض: 16. السنن: 22 منها 8 مؤكدة." },
+      { id:"y1-24", year:"1", axis:"العبادات (آداب)", term:"سجود السهو", def:"لغةً: الغفلة والنسيان. اصطلاحاً: سجدتان يسجدهما المصلي لجبر الخلل الحاصل في صلاته من أجل السهو.", rule:"يُؤدّى بسجدتين مكبراً عند الخفض والرفع ثم يتشهد ويسلم." },
+      { id:"y1-25", year:"1", axis:"العبادات (آداب)", term:"المسبوق", def:"من فاتته في صلاته ركعة فأكثر قبل الدخول في الصلاة مع الإمام.", rule:"إذا أدرك ركعة واحدة مع الإمام يحصل على فضل الجماعة؛ فإن رفع الإمام من الأخيرة فاتته ويأتي بها كاملة." },
+      { id:"y1-26", year:"1", axis:"العبادات", term:"الصيام", def:"لغةً: الإمساك مطلقاً. اصطلاحاً: التعبد لله تعالى بالإمساك عن المفطرات من طلوع الفجر إلى غروب الشمس.", rule:"تقسيم المالكية لأنواعه: الواجب، الحرام، المكروه، السنة، والمستحب. ركناه: تبييت النية والكف عن المفطرات." },
+      { id:"y1-27", year:"1", axis:"الأخلاق", term:"الاستعفاف", def:"التخلق بخلق العفة؛ يشمل الجانب المادي (الكف عن السؤال والاستغناء بالحلال) والمعنوي (الكف عن الحرام وضبط النفس وتزكيتها).", rule:"مجالاته: عفة المظهر واللباس، البصر، اللسان، العرض، والمال." },
+      { id:"y1-28", year:"1", axis:"القرآن والحديث (آداب)", term:"الحوار", def:"الكلام المتبادل بين طرفين في أسلوب لا يقصد به الخصومة.", rule:"من أسسه: الحجة والبرهان، الحكمة والموعظة الحسنة، وباللتي هي أحسن." },
+      { id:"y1-29", year:"1", axis:"القرآن والحديث (آداب)", term:"الغلو", def:"الزيادة في الدين على ما شرعه الله، والتكلف ومجانبة الاعتدال.", rule:"يشمل الغلو العقائدي والغلو العملي (المبالغة في العبادة والتشدد)." },
+      { id:"y1-30", year:"1", axis:"القرآن والحديث (آداب)", term:"التطرف", def:"الوقوف في طرف الشيء والخروج عن الوسط والاعتدال فيه.", rule:"يشمل طرف التشديد (الغلو) وطرف التسهيل (الجفاء)." },
+      { id:"y1-31", year:"1", axis:"القرآن والحديث", term:"الكسب الحلال", def:"تحصيل الرزق من عمل مشروع أو من معاملات وأنشطة مشروعة تمت وفق أحكام ومبادئ الشريعة الإسلامية.", rule:"البطال هو الذي لا يجد عملاً، أما الذي يرفض العمل فهو عالة على غيره." },
+      { id:"y1-32", year:"1", axis:"السيرة والحضارة", term:"علم السيرة النبوية", def:"العلم الذي يختص بجمع ما ورد من وقائع في حياة الرسول محمد ﷺ وصفاته الخَلقية والخُلقية.", rule:"أهم مصادره: القرآن، كتب الحديث، السيرة، المغازي، الشعر العربي، دلائل النبوة، والشمائل." },
+
+      // ===================== 2 ثانوي (مصطلحات مفردة دقيقة) =====================
+      { id:"y2-1", year:"2", axis:"السيرة والحضارة", term:"الشريعة الإسلامية", def:"لغةً: الطريق المستقيم، ومورد الماء الجاري. اصطلاحاً: ما شرعه الله لعباده من العقائد والعبادات والأخلاق والمعاملات ونظم الحياة لتحقيق سعادتهم في الدنيا والآخرة.", rule:"من خصائصها: الربانية، الشمولية، العالمية، الوسطية، اليسر ورفع الحرج، المثالية والواقعية، الثبات والمرونة." },
+      { id:"y2-2", year:"2", axis:"علوم القرآن", term:"علم التفسير", def:"لغةً: الشرح والتوضيح والبيان والكشف. اصطلاحاً: العلم الذي يتم من خلاله فهم آيات القرآن الكريم ومعرفة دلالاتها واستنباط الأحكام الشرعية منها.", rule:"أنواعه: بالمأثور (الطبري، ابن كثير)، بالرأي (محمود بضوابط ومذموم بالأهواء)، والأثري النظري." },
+      { id:"y2-3", year:"2", axis:"علوم القرآن", term:"المد (رواية ورش)", def:"لغةً: الإطالة والزيادة. اصطلاحاً: إطالة زمن الصوت بحرف المد عند ملاقاة سبب من أسباب المد.", rule:"أقسامه: حركتان (طبيعي، عوض، صلة صغرى، حي طهر)، 6 حركات (واجب متصل، جائز منفصل، لازم)، على الخيار (بدل، لين، عارض للسكون)." },
+      { id:"y2-4", year:"2", axis:"القرآن والحديث", term:"الفطرة الإنسانية", def:"الطبع السوي والجبلة المستقيمة التي خُلِقَ الناس عليها، وهي الإسلام.", rule:"الانحراف عنها: مجانبة الفطرة السليمة واتباع الطريق الخطأ المنهى عنه دينياً." },
+      { id:"y2-5", year:"2", axis:"القرآن والحديث", term:"الغزو الثقافي", def:"كافة الجهود والممارسات التي تبذلها أمة ما بحق أمة أخرى بغية الاستيلاء والسيطرة عليها فكرياً وثقافياً.", rule:"يُفرَّق بين الغزو الثقافي وبين الاستفادة المشروعة من علوم الغير." },
+      { id:"y2-6", year:"2", axis:"الفقه وأصوله", term:"السنة النبوية", def:"لغةً: السيرة أو العادة. اصطلاحاً: ما ورد عن النبي ﷺ من قول أو فعل أو تقرير.", rule:"باعتبار المتن: قولية، فعلية، تقريرية. وباعتبار السند (الجمهور): متواترة، وآحاد." },
+      { id:"y2-7", year:"2", axis:"العبادات", term:"الزكاة", def:"لغةً: النماء والزيادة والطهارة. اصطلاحاً: القدر الواجب إخراجه لمستحقيه في المال الذي بلغ النصاب المقدر شرعاً.", rule:"تُدرَس شروطها، والأموال التي تجب فيها وأنصبتها، ومصارفها الثمانية." },
+      { id:"y2-8", year:"2", axis:"العبادات", term:"الحج", def:"لغةً: القصد. اصطلاحاً: القصد إلى البيت الحرام والمشاعر حوله، وفعل المناسك من الإحرام في الميقات إلى طواف الوداع.", rule:"محرمات الإحرام تندرج ضمن ركن الإحرام." },
+      { id:"y2-9", year:"2", axis:"القرآن والحديث", term:"الأمن", def:"شعور الفرد أو الجماعة بالطمأنينة، وإشاعة الثقة والمحبة بينهم، والقدرة على الاستمرار في الحياة بسلام وأمان.", rule:"أنواعه في القرآن: الصحي والنفسي، الاقتصادي، الاجتماعي والأسري." },
+      { id:"y2-10", year:"2", axis:"فقه الأسرة", term:"الخطبة", def:"طلب الرجل للمرأة من وليها بقصد الزواج، وهي مجرد وعد بالزواج وليست زواجاً.", rule:"لا تُرتب أحكام الزواج الشرعي ولا تُبيح الخلوة." },
+      { id:"y2-11", year:"2", axis:"فقه الأسرة", term:"الزواج", def:"لغةً: اقتران شيء بآخر. شرعاً: العقد الذي يعطي لكل واحد من الزوجين حق الاستمتاع بالآخر على الوجه المشروع من أجل تكوين أسرة.", rule:"أركانه الخمسة: المحل، الولي، الشاهدان، الصداق، والصيغة. ويجب توثيقه شرعاً وقانوناً." },
+      { id:"y2-12", year:"2", axis:"فقه الأسرة", term:"النكاح الفاسد", def:"النكاح الفاقد لركن واحد فقط سواء عُلم قبل الدخول ففُسخ أو لم يُعلم حتى تم الدخول فصُحح (أو يوجب مهر المثل عند المالكية).", rule:"أنواعه: الشغار، السر، المحلل، المتعة، ونكاح المحرمات." },
+      { id:"y2-13", year:"2", axis:"فقه الأسرة", term:"الحقوق الزوجية", def:"حقوق وواجبات متبادلة بين الزوجين لكل منهما على الآخر بمقتضى الزوجية.", rule:"تقوم على المودة والرحمة والمعاشرة بالمعروف؛ وتشمل المشتركة، حقوق الزوج، وحقوق الزوجة." },
+      { id:"y2-14", year:"2", axis:"فقه الأسرة", term:"الصلح بين الزوجين", def:"إصلاح ذات البين ومعالجة النشوز والشقاق قبل اللجوء إلى الطلاق.", rule:"يتولاه القاضي قبل إثبات الطلاق عملاً بالمادة 49 من قانون الأسرة الجزائري." },
+      { id:"y2-15", year:"2", axis:"فقه الأسرة", term:"الطلاق", def:"لغةً: حل القيد والوثاق. اصطلاحاً: فك رباط العلاقة الزوجية بلفظ الطلاق ونحوه.", rule:"ترد عليه الأحكام الخمسة؛ سني وبدعي (باعتبار الموافقة للشرع)، رجعي وبائن (باعتبار العدد)." },
+      { id:"y2-16", year:"2", axis:"فقه الأسرة", term:"الخلع", def:"لغةً: الإزالة. اصطلاحاً: إزالة العصمة بعوض من الزوجة أو غيرها.", rule:"وسيلة مشروعة لإنهاء العلاقة الزوجية عند تعذر العشرة." },
+      { id:"y2-17", year:"2", axis:"فقه الأسرة", term:"العدة", def:"لغةً: من العد والحساب. اصطلاحاً: مدة حددها الشرع تقضيها المرأة دون زواج بعد طلاقها أو وفاة زوجها.", rule:"في الطلاق البائن تنقطع النفقة ولا يُسمح للمطلق بالدخول على المطلقة." },
+      { id:"y2-18", year:"2", axis:"القرآن والحديث", term:"الهبة (العطية)", def:"لغةً: العطية والتبرع. اصطلاحاً: تمليك مال أو حق مالي لآخر حال حياة المالك دون عوض.", rule:"يجب العدل فيها بين الأولاد؛ والأولاد تشمل الذكور والإناث بخلاف الأبناء." },
+      { id:"y2-19", year:"2", axis:"القرآن والحديث", term:"الحقوق المدنية", def:"المصالح والمنافع المستحقة شرعاً، التي تحمي الأفراد في المجتمع وتحفظ لهم حقهم في المشاركة دون تمييز.", rule:"نماذجها: الحق في الحياة، التعلم، الحرية، الملكية والتصرف فيها، والعمل." },
+      { id:"y2-20", year:"2", axis:"القرآن والحديث", term:"الترف", def:"التنعم والتوسع في العيش والشهوات حتى يصل إلى الطغيان والتجبر.", rule:"يُفرَّق بين الغني (صاحب المال الحلال) والمترف (الذي يطغى ويفسق)." },
+      { id:"y2-21", year:"2", axis:"القرآن والحديث", term:"الشبهة (المُشتَبِهات)", def:"لغةً: الالتباس والاختلاط. اصطلاحاً: ما التبس أمره عند عامة الناس، فلا يُعلم أحلال هو أم حرام، صحيح أم فاسد.", rule:"تُضبط كلمة (مُشتَبِهات) بكسر الباء ولا تصح بفتحها." },
+      { id:"y2-22", year:"2", axis:"الفقه وأصوله", term:"المذاهب الفقهية", def:"جملة الأحكام والمسائل الفقهية الصادرة عن إمام مجتهد وما يلحق بها مما استخرجه أتباع المذهب استناداً إلى أصوله.", rule:"الترتيب المعتمد: المالكية، الإباضية، الحنفية، ثم الشافعية، فالحنابلة." },
+
+      // ===================== 3 ثانوي (مصطلحات مفردة دقيقة) =====================
+      { id:"y3-1", year:"3", axis:"العقيدة والفكر", term:"العقيدة الإسلامية", def:"لغةً: من العقد وهو الشد والربط بقوة. اصطلاحاً: التصديق الجازم بوجود الله عز وجل وما يجب له من التوحيد في ألوهيته وربوبيته وأسمائه وصفاته، والإيمان بملائكته وكتبه ورسله واليوم الآخر والقدر خيره وشره.", rule:"آثارها فردياً (الذات والمصير، الطمأنينة، الاستقامة) واجتماعياً (الأخوة، الصلاح، الأمن)." },
+      { id:"y3-2", year:"3", axis:"القرآن والحديث", term:"وسائل تثبيت العقيدة الإسلامية", def:"الأساليب القرآنية الخمسة لمواجهة أسباب الانحراف وترسيخ الإيمان.", rule:"مراقبة الله، إثارة العقل والوجدان، صور المؤمنين المحببة، صور الكافرين المنفرة، مناقشة الانحرافات." },
+      { id:"y3-3", year:"3", axis:"العقيدة والفكر", term:"الإسلام", def:"لغةً: الاستسلام والخضوع والانقياد. عاماً: الاستسلام لله في كل أوامره ونواهيه. خاصاً: الرسالة التي اكتمل بها الدين وبُعث بها محمد ﷺ إلى الناس جميعاً.", rule:"دين جميع الأنبياء واحد (عقيدة الإسلام) وشرائعهم شتى." },
+      { id:"y3-4", year:"3", axis:"العقيدة والفكر", term:"الرسالات السماوية", def:"ما أنزله الله عز وجل على رسله وأمروا بتبليغه لهداية البشرية.", rule:"تتحد في المصدر (رباني) والغاية (التوحيد والهداية)." },
+      { id:"y3-5", year:"3", axis:"العقيدة والفكر", term:"اليهودية المحرّفة", def:"مصطلح حادث يطلق على الديانة المحرفة عن الدين الحق الذي بعث به موسى عليه السلام لبني إسرائيل.", rule:"مصادرها: الكتاب المقدس (التناخ - 22 سفراً) والتلمود (المشنا والجمارا)." },
+      { id:"y3-6", year:"3", axis:"العقيدة والفكر", term:"النصرانية المحرّفة", def:"مصطلح حادث يطلق على الديانة المحرفة عن الدين الذي بشر به عيسى المسيح عليه السلام.", rule:"مصادرها: الكتاب المقدس (العهد القديم + العهد الجديد 27 سفراً) والتقليد الكنسي." },
+      { id:"y3-7", year:"3", axis:"القرآن والحديث", term:"العقل", def:"قوة وملكة أُنيط بها التكليف وميّز الله بها الإنسان لتمحيص الموروثات والأفكار الدخيلة.", rule:"يُستعمل في الكونيات والتجريبيات، ويتوقف عند الغيبيات والعقائد والعبادات المحضة." },
+      { id:"y3-8", year:"3", axis:"الفقه وأصوله", term:"مقاصد الشريعة الإسلامية", def:"الغايات والأهداف التي قصدها ربنا سبحانه وتعالى لتحقيق سعادة الإنسان ومصلحته في الدنيا والآخرة.", rule:"تُرتب: الضروريات (الدين، النفس، العقل، النسل، المال) ثم الحاجيات ثم التحسينيات." },
+      { id:"y3-9", year:"3", axis:"الفقه وأصوله", term:"الانحراف", def:"كل سلوك يترتب عليه انتهاك للقيم والمعايير التي تحكم المجتمع.", rule:"يطلق في القانون أيضاً على الأحداث المرتكبين لعمل يعاقب عليه القانون." },
+      { id:"y3-10", year:"3", axis:"الفقه وأصوله", term:"الجريمة", def:"محظورات شرعية زجر الله عنها بحد أو قصاص أو تعزير.", rule:"تُحارب في الإسلام بالجانب الوقائي (الإيمان والعبادات) والجانب العلاجي (العقوبات)." },
+      { id:"y3-11", year:"3", axis:"الفقه وأصوله", term:"العقوبة", def:"زواجر وضعها الله سبحانه وتعالى للردع عن ارتكاب ما حظر وترك ما أمر.", rule:"يتولى تنفيذها الحاكم أو من ينوب عنه، وخصائصها: الشرعية، المساواة، العدالة، الرحمة." },
+      { id:"y3-12", year:"3", axis:"الفقه وأصوله", term:"الحدود", def:"عقوبة مقدّرة شرعاً تجب حقاً لله تعالى.", rule:"لا تجوز فيها الشفاعة أو العفو بعد بلوغها القضاء (السرقة، الخمر، الزنا، القذف، الحرابة)." },
+      { id:"y3-13", year:"3", axis:"الفقه وأصوله", term:"القصاص", def:"أن يُفعل بالجاني مثلما فعل بالمجني عليه في النفس أو فيما دونها.", rule:"عقوبة أصلية، وتكون الدية عقوبة بديلة عند العفو أو في القتل الخطأ." },
+      { id:"y3-14", year:"3", axis:"الفقه وأصوله", term:"التعزير", def:"عقوبة غير مقدرة شرعاً، يقدرها القاضي حسب المصلحة.", rule:"لردع المخالفات التي لم يرد فيها حد أو قصاص." },
+      { id:"y3-15", year:"3", axis:"القرآن والحديث", term:"المساواة", def:"عدم التفريق بين الأغنياء والفقراء والأقوياء والضعفاء في تطبيق أحكام الحدود والعقوبات.", rule:"تجسد مبدأ سيادة القانون في المجتمع." },
+      { id:"y3-16", year:"3", axis:"القرآن والحديث", term:"العدل", def:"إعطاء كل ذي حق حقه.", rule:"يختلف عن المساواة المطلقة؛ فالعبرة بحصول كل فرد على حقه المشروع دون ظلم." },
+      { id:"y3-17", year:"3", axis:"القرآن والحديث", term:"الصحة النفسية", def:"الحالة التي يكون فيها الإنسان مطمئناً وطبيعياً في سلوكه، ولا يعاني من اضطراب أو قلق.", rule:"تُحفظ بالفهم الصحيح للوجود والمصير، الذكر والعبادات، والتزكية والأخلاق." },
+      { id:"y3-18", year:"3", axis:"القرآن والحديث", term:"الصحة الجسمية", def:"الحالة التي يكون فيها الإنسان صحيح البدن، خالياً من العاهات والأمراض العضوية.", rule:"تُحفظ بالوقاية، العلاج، التأهيل، والإعفاء من بعض الفرائض (الرخص)." },
+      { id:"y3-19", year:"3", axis:"الفقه وأصوله", term:"الإجماع", def:"اتفاق جميع المجتهدين من المسلمين، في عصر من العصور، بعد وفاة الرسول ﷺ، على حكم من الأحكام الشرعية العملية.", rule:"أنواعه: الإجماع الصريح، والإجماع السكوتي." },
+      { id:"y3-20", year:"3", axis:"الفقه وأصوله", term:"القياس", def:"إلحاق مسألة لم يرد فيها نص بمسألة ورد فيها نص في الحكم، لاشتراكهما في علة ذلك الحكم.", rule:"أركانه الأربعة: الأصل، الفرع، حكم الأصل، والعلة." },
+      { id:"y3-21", year:"3", axis:"الفقه وأصوله", term:"المصلحة المرسلة", def:"استنباط الحكم في واقعة لا نص فيها ولا إجماع، بناءً على مصلحة لا دليل معين من الشارع على اعتبارها أو إلغائها.", rule:"أمثلتها: جمع القرآن، توثيق عقد الزواج، قوانين المرور." },
+      { id:"y3-22", year:"3", axis:"القرآن والحديث", term:"القيم", def:"مجموعة المبادئ والأخلاق والمثل العليا التي نزل بها الوحي، لتحديد علاقة الإنسان بنفسه ومحيطه وخالقه.", rule:"أنواعها: فردية، أسرية، اجتماعية، وسياسية." },
+      { id:"y3-23", year:"3", axis:"القرآن والحديث", term:"الوقف", def:"حبس الأصل وتسبيل المنفعة (صدقة جارية).", rule:"من عقود التبرعات؛ آثاره نفسية، اجتماعية، اقتصادية، وأخروية." },
+      { id:"y3-24", year:"3", axis:"فقه الأسرة", term:"الميراث", def:"اسم لما يستحقه الوارث من مورثه بسبب من أسباب الإرث (مال، عقار، أو حقوق شرعية).", rule:"أسبابه: النكاح، القرابة، الولاء. موانعه (عش لك رزق)." },
+      { id:"y3-25", year:"3", axis:"فقه الأسرة", term:"علم الميراث (الفرائض)", def:"العلم الذي يُعرف به من يرث، ومن لا يرث، ومقدار إرث كل وارث.", rule:"معايير التفاوت: درجة القرابة، الجيل المستقبل للحياة، العبء المالي." },
+      { id:"y3-26", year:"3", axis:"المعاملات المالية", term:"الربا", def:"لغةً: الفضل والزيادة والنمو. شرعاً: عقد على عوض مخصوص غير معلوم التماثل في معيار الشرع حالة العقد أو مع التأخير في البدلين أو أحدهما.", rule:"ينقسم إلى ربا الديون وربا البيوع." },
+      { id:"y3-27", year:"3", axis:"المعاملات المالية", term:"ربا الديون", def:"الزيادة المشروطة التي يأخذها الدائن من المدين نظير التأجيل (ربا الجاهلية).", rule:"يجري في جميع الأصناف كالنقود والعقار والسيارات." },
+      { id:"y3-28", year:"3", axis:"المعاملات المالية", term:"ربا الفضل", def:"لغةً: الزيادة. اصطلاحاً: بيع مطعومين أو نقدين من جنس واحد مع زيادة أحد البدلين عن الآخر.", rule:"شروط استبعاده: التماثل والتقابض الفوري (يُعتمد تفريق البر والشعير كجنسين)." },
+      { id:"y3-29", year:"3", axis:"المعاملات المالية", term:"ربا النسيئة", def:"لغةً: من النساء وهو التأخير. اصطلاحاً: التأجيل في تسليم أحد البدلين الربويين سواء اتحد جنسهما أم اختلف بزيادة أو بغير زيادة.", rule:"شرط استبعاده: التقابض الفوري يداً بيد." },
+      { id:"y3-30", year:"3", axis:"المعاملات المالية", term:"بيع الصرف", def:"لغةً: الزيادة. اصطلاحاً: بيع الذهب بالذهب أو الفضة بالفضة أو أحدهما بالآخر أو بيع النقود بعضها ببعض.", rule:"كل عملة حالية جنس مستقل؛ يجوز التفاضل عند الاختلاف بشرط التقابض يداً بيد." },
+      { id:"y3-31", year:"3", axis:"المعاملات المالية", term:"بيع التقسيط", def:"لغةً: من القسط وهو الجزء. اصطلاحاً: عقد على مبيع حالاً بثمن مؤجل يؤدى مفرقاً على أجزاء معلومة في أوقات معلومة.", rule:"من المعاملات المالية الجائزة بشروطها." },
+      { id:"y3-32", year:"3", axis:"المعاملات المالية", term:"بيع المرابحة", def:"لغةً: من الربح والنماء. اصطلاحاً: بيع ما اشتُري بثمنه مع ربح معلوم.", rule:"المرابحة للأمر بالشراء من أكثر المعاملات شيوعاً في المصارف الإسلامية." },
+      { id:"y3-33", year:"3", axis:"القرآن والحديث", term:"الحرية الشخصية", def:"قدرة الفرد على اتخاذ قراراته وتحديد خياراته بنفسه دون التعرض للإجبار أو الضغط من أي جهة خارجية.", rule:"ضابطها: حريتك مقيدة بحرية وحقوق الآخرين." },
+      { id:"y3-34", year:"3", axis:"فقه الأسرة", term:"النسب", def:"لغةً: القرابة والالتحاق. اصطلاحاً: إلحاق الولد ذكراً كان أو أنثى بوالده.", rule:"سببه: الزواج. طرق إثباته: الإقرار، البينة، والبصمة الوراثية (قرينة حديثة من المصالح المرسلة)." },
+      { id:"y3-35", year:"3", axis:"فقه الأسرة", term:"التبني", def:"لغةً: ادعاء البنوة. اصطلاحاً: أن يتخذ الإنسان ولد غيره ابناً له فيجعله كالابن المولود له من النسب الصحيح.", rule:"حكمه: حرام لما فيه من اختلاط الأنساب وتضييع الحقوق." },
+      { id:"y3-36", year:"3", axis:"فقه الأسرة", term:"الكفالة", def:"لغةً: الالتزام والضم. اصطلاحاً: الالتزام بالقيام على شؤون المكفول وتربيته ورعايته.", rule:"حكمها: مستحبة؛ تتضمن النفقة والحضانة مع بقاء نسب المكفول الأصلي." },
+
+      // ===================== رموز واختصارات كتب الحديث (كل رمز وحده) =====================
+      { id:"h-1", year:"h", symbol:"خ", axis:"الصحيحان", term:"صحيح البخاري", def:"رمز الإمام أبي عبد الله محمد بن إسماعيل البخاري في كتابه الجامع الصحيح.", rule:"يدل مفرداً على انفراد البخاري بإخراج الحديث." },
+      { id:"h-2", year:"h", symbol:"م", axis:"الصحيحان", term:"صحيح مسلم", def:"رمز الإمام مسلم بن الحجاج القشيري في كتابه المسند الصحيح.", rule:"ثاني أصح كتاب بعد القرآن الكريم وصحيح البخاري." },
+      { id:"h-3", year:"h", symbol:"ق / متفق عليه", axis:"الصحيحان", term:"متفق عليه (البخاري ومسلم)", def:"يرمز له السيوطي بـ (ق)، وأكثر المحدثين بعبارة (متفق عليه) أو (خ م).", rule:"يدل على اتفاق البخاري ومسلم على إخراجه عن صحابي واحد." },
+      { id:"h-4", year:"h", symbol:"د", axis:"السنن الأربعة", term:"سنن أبي داود", def:"رمز الإمام أبي داود سليمان بن الأشعث السجستاني.", rule:"من أجمع كتب أحاديث الأحكام." },
+      { id:"h-5", year:"h", symbol:"ت", axis:"السنن الأربعة", term:"جامع الترمذي", def:"رمز الإمام أبي عيسى محمد بن عيسى الترمذي.", rule:"يمتاز بذكر درجة الحديث غالباً وبمذاهب الفقهاء." },
+      { id:"h-6", year:"h", symbol:"ن / س", axis:"السنن الأربعة", term:"سنن النسائي", def:"رمز الإمام أبي عبد الرحمن أحمد بن شعيب النسائي (المجتبى / الصغرى).", rule:"السيوطي يرمز له بـ (ن)، وابن حجر في التقريب بـ (س)." },
+      { id:"h-7", year:"h", symbol:"هـ / جه", axis:"السنن الأربعة", term:"سنن ابن ماجه", def:"رمز الإمام أبي عبد الله محمد بن يزيد ابن ماجه القزويني.", rule:"السيوطي يرمز له بـ (هـ)، وبعض المعاصرين بـ (جه)." },
+      { id:"h-8", year:"h", symbol:"ط", axis:"الموطأ والمسانيد", term:"موطأ الإمام مالك", def:"رمز كتاب الموطأ لإمام دار الهجرة مالك بن أنس الأصبحي.", rule:"أصح الكتب المصنفة قبل ظهور الصحيحين." },
+      { id:"h-9", year:"h", symbol:"حم", axis:"الموطأ والمسانيد", term:"مسند الإمام أحمد", def:"رمز كتاب المسند للإمام أحمد بن حنبل الشيباني.", rule:"أوسع دواوين السنة المرتبة على أسماء الصحابة." },
+      { id:"h-10", year:"h", symbol:"ك", axis:"المستدركات والصحاح", term:"المستدرك للحاكم", def:"رمز كتاب المستدرك على الصحيحين للحاكم النيسابوري.", rule:"تُراجَع أحكامه بموافقة الذهبي أو غيره من النقاد." },
+      { id:"h-11", year:"h", symbol:"حب", axis:"المستدركات والصحاح", term:"صحيح ابن حبان", def:"رمز كتاب صحيح ابن حبان.", rule:"يأتي بعد الصحيحين في الالتزام بالصحة." },
+      { id:"h-12", year:"h", symbol:"خز", axis:"المستدركات والصحاح", term:"صحيح ابن خزيمة", def:"رمز كتاب صحيح ابن خزيمة.", rule:"يأتي بعد الصحيحين في الالتزام بالصحة." },
+      { id:"h-13", year:"h", symbol:"هق / ب", axis:"السنن والمعاجم", term:"السنن الكبرى للبيهقي", def:"رمز كتاب السنن الكبرى للإمام أحمد بن الحسين البيهقي.", rule:"السيوطي يرمز له بـ (هق) وغيره بـ (ب)." },
+      { id:"h-14", year:"h", symbol:"طب", axis:"المعاجم", term:"المعجم الكبير للطبراني", def:"رمز المعجم الكبير للإمام سليمان بن أحمد الطبراني.", rule:"مرتب على أسماء الصحابة." },
+      { id:"h-15", year:"h", symbol:"طس", axis:"المعاجم", term:"المعجم الأوسط للطبراني", def:"رمز المعجم الأوسط للإمام الطبراني.", rule:"مرتب على أسماء شيوخ الطبراني." },
+      { id:"h-16", year:"h", symbol:"طص", axis:"المعاجم", term:"المعجم الصغير للطبراني", def:"رمز المعجم الصغير للإمام الطبراني.", rule:"أصغر معاجمه الثلاثة." },
+      { id:"h-17", year:"h", symbol:"مي", axis:"السنن", term:"سنن الدارمي", def:"رمز كتاب سنن الدارمي.", rule:"عدّه بعضهم سادس الكتب الستة بدلاً من ابن ماجه." },
+      { id:"h-18", year:"h", symbol:"قط", axis:"السنن", term:"سنن الدارقطني", def:"رمز كتاب سنن الدارقطني.", rule:"من أهم مصادر تخريج أحاديث الأحكام وعللها." },
+      { id:"h-19", year:"h", symbol:"3", axis:"رموز المجموعات", term:"الثلاثة (أصحاب السنن الثلاثة)", def:"أبو داود، الترمذي، والنسائي.", rule:"مستخدمة للاختصار في كتب الفقه والتخريج." },
+      { id:"h-20", year:"h", symbol:"4", axis:"رموز المجموعات", term:"الأربعة (أصحاب السنن الأربعة)", def:"أبو داود، الترمذي، النسائي، وابن ماجه.", rule:"مستخدمة في بلوغ المرام ومنتقى الأخبار." },
+      { id:"h-21", year:"h", symbol:"5", axis:"رموز المجموعات", term:"الخمسة", def:"الأربعة (أبو داود، الترمذي، النسائي، ابن ماجه) + أحمد.", rule:"يُراجَع اصطلاح كل مؤلف عند النقل." },
+      { id:"h-22", year:"h", symbol:"6", axis:"رموز المجموعات", term:"الستة (أصحاب الكتب الستة)", def:"البخاري ومسلم + الأربعة.", rule:"أشهر دواوين السنة المعتمدة." },
+      { id:"h-23", year:"h", symbol:"7", axis:"رموز المجموعات", term:"السبعة", def:"البخاري ومسلم + الأربعة + أحمد.", rule:"يُراجَع اصطلاح كل مؤلف لاختلاف بعضهم فيه." },
+      // ===================== مصطلحات المنهاج والتربية للأساتذة =====================
+      { id:"p-1", year:"p", symbol:"Educational Curriculum", axis:"الْمُقَارَبَاتُ البِيدَاغُوجِيَّةُ وَبِنَاءُ الْكَفَاءَاتِ", term:"الْمِنْهَاجُ التَّرْبَوِيُّ", def:"خُطَّةٌ تَرْبَوِيَّةٌ شَامِلَةٌ تَتَضَمَّنُ الْغَايَاتِ وَالْمَرَامِيَ وَالْكَفَاءَاتِ الْمُسْتَهْدَفَةَ، وَالْمُحْتَوَيَاتِ الْمَعْرِفِيَّةَ وَطَرَائِقَ التَّدْرِيسِ، وَالْوَسَائِلَ التَّعْلِيمِيَّةَ، وَأَسَالِيبَ التَّقْوِيمِ.", rule:"التوظيف الصفي: يَعْتَمِدُهُ الْأُسْتَاذُ كَوَثِيقَةٍ مَرْجِعِيَّةٍ رَسْمِيَّةٍ لِتَخْطِيطِ التَّعَلُّمَاتِ السَّنَوِيَّةِ وَالْفَصْلِيَّةِ، وَتَحْدِيدِ مُؤَشِّرَاتِ التَّقْوِيمِ دُونَ الِاقْتِصَارِ عَلَى الْكِتَابِ الْمَدْرَسِيِّ فَقَطْ." },
+      { id:"p-2", year:"p", symbol:"Competency-Based Approach (CBA)", axis:"الْمُقَارَبَاتُ البِيدَاغُوجِيَّةُ وَبِنَاءُ الْكَفَاءَاتِ", term:"الْمُقَارَبَةُ بِالْكَفَاءَاتِ", def:"تَصَوُّرٌ بِيدَاغُوجِيٌّ يَرْتَكِزُ عَلَى تَمْكِينِ الْمُتَعَلِّمِ مِنْ تَجْنِيدِ مَجْمُوعَةٍ مُنْدَمِجَةٍ مِنَ الْمَوَارِدِ (مَعَارِفَ، مَهَارَاتٍ، وَقِيَمٍ) لِحَلِّ وَضْعِيَّاتٍ مُشْكِلَةٍ دَالَّةٍ وَمُرَكَّبَةٍ.", rule:"التوظيف الصفي: تُوَظَّفُ بِجَعْلِ الْمُتَعَلِّمِ مِحْوَرَ التَّعَلُّمِ، وَتَصْمِيمِ أَنْشِطَةٍ تَدْفَعُهُ لِلْبَحْثِ وَالِاسْتِكْشَافِ وَرَبْطِ تَعَلُّمَاتِهِ بِالْحَيَاةِ الْيَوْمِيَّةِ بَدَلَ التَّلْقِينِ وَالْحِفْظِ الْآلِيِّ." },
+      { id:"p-3", year:"p", symbol:"Objective-Based Approach", axis:"الْمُقَارَبَاتُ البِيدَاغُوجِيَّةُ وَبِنَاءُ الْكَفَاءَاتِ", term:"الْمُقَارَبَةُ بِالْأَهْدَافِ", def:"مُقَارَبَةٌ تَرْبَوِيَّةٌ تَقُومُ عَلَى تَقْسِيمِ الْمُحْتَوَى التَّعْلِيمِيِّ إِلَى أَهْدَافٍ سُلُوكِيَّةٍ إِجْرَائِيَّةٍ دَقِيقَةٍ قَابِلَةٍ لِلْمُلَاحَظَةِ وَالْقِيَاسِ.", rule:"التوظيف الصفي: تُوَظَّفُ فِي صِيَاغَةِ مُؤَشِّرَاتِ التَّعَلُّمِ الْجُزْئِيَّةِ خِلَالَ الْحِصَّةِ الْيَوْمِيَّةِ لِضَبْطِ دِقَّةِ الْأَنْشِطَةِ وَقِيَاسِ الْأَدَاءِ الْمُبَاشِرِ." },
+      { id:"p-4", year:"p", symbol:"Text-Based Approach", axis:"الْمُقَارَبَاتُ البِيدَاغُوجِيَّةُ وَبِنَاءُ الْكَفَاءَاتِ", term:"الْمُقَارَبَةُ النَّصِّيَّةُ", def:"مُقَارَبَةٌ دِيدَاكْتِيكِيَّةٌ تَجْعَلُ النَّصَّ الْحَامِلَ الْأَسَاسِيَّ لِبِنَاءِ التَّعَلُّمَاتِ اللُّغَوِيَّةِ وَالْمَعْرِفِيَّةِ وَالْقِيَمِيَّةِ بِشَكْلٍ مُنْدَمِجٍ.", rule:"التوظيف الصفي: تُطَبَّقُ بِاسْتِثْمَارِ نُصُوصٍ وَسَنَدَاتٍ مُنَوَّعَةٍ لِاسْتِخْرَاجِ الْقَوَاعِدِ وَالْمَفَاهِيمِ وَمُنَاقَشَتِهَا بَدَلَ تَدْرِيسِهَا مَعْزُولَةً عَنِ السِّيَاقِ." },
+      { id:"p-5", year:"p", symbol:"Global Competency", axis:"الْمُقَارَبَاتُ البِيدَاغُوجِيَّةُ وَبِنَاءُ الْكَفَاءَاتِ", term:"الْكَفَاءَةُ الشَّامِلَةُ", def:"أَعْلَى مُسْتَوًى مِنَ الْكَفَاءَاتِ، يُعَبِّرُ عَنْ مَلْمَحِ التَّخَرُّجِ الْمُنْتَظَرِ فِي نِهَايَةِ طَوْرٍ تَعْلِيمِيٍّ أَوْ سَنَةٍ دِرَاسِيَّةٍ كَامِلَةٍ.", rule:"التوظيف الصفي: تُعْتَمَدُ كَإِطَارٍ تَوْجِيهِيٍّ عَامٍّ عِنْدَ إِعْدَادِ التَّدَرُّجِ السَّنَوِيِّ وَبِنَاءِ الْفُرُوضِ وَالِاخْتِبَارَاتِ الشَّامِلَةِ." },
+      { id:"p-6", year:"p", symbol:"Terminal Competency", axis:"الْمُقَارَبَاتُ البِيدَاغُوجِيَّةُ وَبِنَاءُ الْكَفَاءَاتِ", term:"الْكَفَاءَةُ الْخِتَامِيَّةُ", def:"كَفَاءَةٌ شَامِلَةٌ تُحَدِّدُ مَلْمَحَ التَّخَرُّجِ فِي نِهَايَةِ مَيْدَانٍ تَعَلُّمِيٍّ أَوْ سَنَةٍ دِرَاسِيَّةٍ أَوْ طَوْرٍ تَعْلِيمِيٍّ، وَتُعَبِّرُ عَنْ قُدْرَةِ الْمُتَعَلِّمِ عَلَى إِنْجَازِ مَهَمَّةٍ مُرَكَّبَةٍ.", rule:"التوظيف الصفي: تُتَّخَذُ كَمِعْيَارٍ أَسَاسِيٍّ لِبِنَاءِ الْمَقَاطِعِ التَّعَلُّمِيَّةِ، وَتُقَاسُ فِي نِهَايَةِ الْفَتْرَةِ الدِّرَاسِيَّةِ عَبْرَ وَضْعِيَّاتٍ إِدْمَاجِيَّةٍ تَقْوِيمِيَّةٍ شَامِلَةٍ." },
+      { id:"p-7", year:"p", symbol:"Basic Competency", axis:"الْمُقَارَبَاتُ البِيدَاغُوجِيَّةُ وَبِنَاءُ الْكَفَاءَاتِ", term:"الْكَفَاءَةُ الْقَاعِدِيَّةُ", def:"كَفَاءَةٌ مُسْتَهْدَفَةٌ فِي نِهَايَةِ وَحْدَةٍ أَوْ مَقْطَعٍ تَعَلُّمِيٍّ، تُشَكِّلُ الْحَدَّ الْأَدْنَى الضَّرُورِيَّ لِمُوَاصَلَةِ التَّعَلُّمَاتِ اللَّاحِقَةِ.", rule:"التوظيف الصفي: يَتَحَقَّقُ مِنْهَا الْأُسْتَاذُ قَبْلَ الِانْتِقَالِ إِلَى الْمَقْطَعِ الْمُوَالِي، وَتُبْنَى عَلَيْهَا أَنْشِطَةُ الدَّعْمِ وَالْمُعَالَجَةِ." },
+      { id:"p-8", year:"p", symbol:"Transversal Competency", axis:"الْمُقَارَبَاتُ البِيدَاغُوجِيَّةُ وَبِنَاءُ الْكَفَاءَاتِ", term:"الْكَفَاءَةُ الْعَرَضِيَّةُ", def:"مَجْمُوعَةُ الْمَوَاقِفِ وَالْخُطُوَاتِ الْفِكْرِيَّةِ وَالْمَنْهَجِيَّةِ وَالتَّوَاصُلِيَّةِ الْمُشْتَرَكَةِ بَيْنَ مُخْتَلِفِ الْمَوَادِّ الدِّرَاسِيَّةِ، وَالَّتِي تَتَنَامَى تَدْرِيجِيًّا عَبْرَ جَمِيعِ الْأَنْشِطَةِ.", rule:"التوظيف الصفي: يُدْمِجُهَا الْمُعَلِّمُ ضِمْنَ جَمِيعِ الْحِصَصِ، كَتَدْرِيبِ التَّلَامِيذِ عَلَى الْعَمَلِ الْجَمَاعِيِّ، وَالتَّفْكِيرِ النَّقْدِيِّ، وَاسْتِثْمَارِ تِكْنُولُوجْيَا الْإِعْلَامِ وَالِاتِّصَالِ." },
+      { id:"p-9", year:"p", symbol:"Components of Competency", axis:"الْمُقَارَبَاتُ البِيدَاغُوجِيَّةُ وَبِنَاءُ الْكَفَاءَاتِ", term:"مُرَكَّبَاتُ الْكَفَاءَةِ", def:"الْعَنَاصِرُ الْجُزْئِيَّةُ وَالْأَسَاسِيَّةُ الَّتِي تَتَأَلَّفُ مِنْهَا الْكَفَاءَةُ الْخِتَامِيَّةُ، وَتُمَثِّلُ الْمَرَاحِلَ التَّدْرِيجِيَّةَ لِاكْتِسَابِهَا وَإِرْسَائِهَا لَدَى الْمُتَعَلِّمِ.", rule:"التوظيف الصفي: تُوَزَّعُ عَلَى مَدَارِ الْمَقَاطِعِ التَّعَلُّمِيَّةِ لِتَحْدِيدِ أَهْدَافِ التَّعَلُّمِ الْيَوْمِيَّةِ، مِمَّا يَسْمَحُ بِبِنَاءِ الْكَفَاءَةِ بِشَكْلٍ تَرَاكُمِيٍّ وَمُنْتَظِمٍ." },
+      { id:"p-10", year:"p", symbol:"Values and Attitudes", axis:"الْمُقَارَبَاتُ البِيدَاغُوجِيَّةُ وَبِنَاءُ الْكَفَاءَاتِ", term:"الْقِيَمُ وَالْمَوَاقِفُ", def:"الْمَبَادِئُ الْأَخْلَاقِيَّةُ وَالْوَطَنِيَّةُ وَالْإِنْسَانِيَّةُ الَّتِي يَسْعَى الْمِنْهَاجُ إِلَى غَرْسِهَا فِي شَخْصِيَّةِ الْمُتَعَلِّمِ لِتَوْجِيهِ سُلُوكِهِ الْفَرْدِيِّ وَالِاجْتِمَاعِيِّ.", rule:"التوظيف الصفي: تُجَسَّدُ مِنْ خِلَالِ اخْتِيَارِ نُصُوصٍ وَسَنَدَاتٍ تَعْكِسُ الْهُوِيَّةَ الْوَطَنِيَّةَ وَالْمُوَاطَنَةَ، وَتَعْزِيزِ السُّلُوكِيَّاتِ الْإِيجَابِيَّةِ أَثْنَاءَ التَّفَاعُلِ الصَّفِّيِّ." },
+      { id:"p-11", year:"p", symbol:"Exit Profile", axis:"الْمُقَارَبَاتُ البِيدَاغُوجِيَّةُ وَبِنَاءُ الْكَفَاءَاتِ", term:"مَلْمَحُ التَّخَرُّجِ", def:"الْمُوَاصَفَاتُ وَالْقُدْرَاتُ وَالْكِفَايَاتُ الَّتِي يُفْتَرَضُ أَنْ يَتَحَلَّى بِهَا الْمُتَعَلِّمُ عِنْدَ إِتْمَامِهِ لِسَنَةٍ دِرَاسِيَّةٍ أَوْ مَرْحَلَةٍ تَعْلِيمِيَّةٍ مُعَيَّنَةٍ.", rule:"التوظيف الصفي: يَسْتَشْرِفُهُ الْأُسْتَاذُ فِي كُلِّ مُمَارَسَاتِهِ البِيدَاغُوجِيَّةِ لِضَمَانِ اتِّسَاقِ أَنْشِطَتِهِ الْيَوْمِيَّةِ مَعَ الْغَايَاتِ الْكُبْرَى لِلْمَرْحَلَةِ التَّعْلِيمِيَّةِ." },
+      { id:"p-12", year:"p", symbol:"Learning Domain", axis:"الْهَنْدَسَةُ البِيدَاغُوجِيَّةُ وَالْوَضْعِيَّاتُ التَّعَلُّمِيَّةُ", term:"الْمَيْدَانُ التَّعَلُّمِيُّ", def:"إِطَارٌ مُنَظَّمٌ لِفَضَاءٍ مِنَ الْمَعَارِفِ وَالْمَهَارَاتِ الْمُتَجَانِسَةِ ضِمْنَ الْمَادَّةِ الدِّرَاسِيَّةِ، يَرْتَبِطُ بِكَفَاءَةٍ خِتَامِيَّةٍ مُحَدَّدَةٍ (مِثْلَ: فَهْمِ الْمَنْطُوقِ، الْإِنْتَاجِ الْكِتَابِيِّ).", rule:"التوظيف الصفي: يُعْتَمَدُ لِهَيْكَلَةِ الدُّرُوسِ وَتَوْزِيعِ الْحِصَصِ الْأُسْبُوعِيَّةِ بِمَا يَضْمَنُ التَّكَامُلَ الْأُفُقِيَّ وَالْعَمُودِيَّ بَيْنَ مُخْتَلِفِ فُرُوعِ الْمَادَّةِ." },
+      { id:"p-13", year:"p", symbol:"Learning Unit / Sequence", axis:"الْهَنْدَسَةُ البِيدَاغُوجِيَّةُ وَالْوَضْعِيَّاتُ التَّعَلُّمِيَّةُ", term:"الْمَقْطَعُ التَّعَلُّمِيُّ", def:"وَحْدَةٌ بِيدَاغُوجِيَّةٌ مُتَكَامِلَةٌ تَدُورُ حَوْلَ مَوْضُوعٍ أَوْ مِحْوَرٍ مُشْتَرَكٍ، تَضُمُّ سِلْسِلَةً مِنَ الْوَضْعِيَّاتِ التَّعَلُّمِيَّةِ الْمُتَرَابِطَةِ لِتَحْقِيقِ مُرَكَّبَةٍ مِنَ الْكَفَاءَةِ.", rule:"التوظيف الصفي: يُبْنَى الْمَقْطَعُ انْطِلَاقًا مِنْ وَضْعِيَّةٍ انْطِلَاقِيَّةٍ أُمٍّ، تَلِيهَا وَضْعِيَّاتُ بِنَاءِ التَّعَلُّمَاتِ، ثُمَّ وَضْعِيَّةُ الْإِدْمَاجِ، وَيُخْتَتَمُ بِالتَّقْوِيمِ وَالْمُعَالَجَةِ." },
+      { id:"p-14", year:"p", symbol:"Problem Situation", axis:"الْهَنْدَسَةُ البِيدَاغُوجِيَّةُ وَالْوَضْعِيَّاتُ التَّعَلُّمِيَّةُ", term:"الْوَضْعِيَّةُ الْمُشْكِلَةُ", def:"سِيَاقٌ تَعْلِيمِيٌّ يَضَعُ الْمُتَعَلِّمَ أَمَامَ عَائِقٍ مَعْرِفِيٍّ أَوْ تَحَدٍّ لَا يَمْلِكُ لَهُ حَلًّا جَاهِزًا، مِمَّا يُثِيرُ فُضُولَهُ وَيَدْفَعُهُ لِتَجْنِيدِ مَوَارِدِهِ وَبِنَاءِ مَعَارِفَ جَدِيدَةٍ.", rule:"التوظيف الصفي: تُقَدَّمُ فِي بِدَايَةِ الدَّرْسِ لِخَلْقِ صِرَاعٍ مَعْرِفِيٍّ إِيجَابِيٍّ لَدَى الْمُتَعَلِّمِ، يُحَفِّزُهُ عَلَى طَرْحِ الْفَرَضِيَّاتِ وَالْبَحْثِ عَنْ حُلُولٍ مُبْتَكَرَةٍ." },
+      { id:"p-15", year:"p", symbol:"Initial / Mother Situation", axis:"الْهَنْدَسَةُ البِيدَاغُوجِيَّةُ وَالْوَضْعِيَّاتُ التَّعَلُّمِيَّةُ", term:"الْوَضْعِيَّةُ الِانْطِلَاقِيَّةُ الْأُمُّ", def:"وَضْعِيَّةٌ مُشْكِلَةٌ شَامِلَةٌ وَمُرَكَّبَةٌ تُطْرَحُ فِي بِدَايَةِ الْمَقْطَعِ التَّعَلُّمِيِّ، تَتَضَمَّنُ مُهِمَّاتٍ مُتَعَدِّدَةً تَسْتَغْرِقُ مُعَالَجَتُهَا كَامِلَ فَتْرَةِ الْمَقْطَعِ.", rule:"التوظيف الصفي: تُعْرَضُ فِي الْحِصَّةِ الْأُولَى لِإِعْطَاءِ مَعْنًى لِلتَّعَلُّمَاتِ الْقَادِمَةِ، وَتُحَلُّ مُهِمَّاتُهَا جُزْئِيًّا بَعْدَ كُلِّ دَرْسٍ حَتَّى تَكْتَمِلَ فِي نِهَايَةِ الْمَقْطَعِ." },
+      { id:"p-16", year:"p", symbol:"Learning Construction Situation", axis:"الْهَنْدَسَةُ البِيدَاغُوجِيَّةُ وَالْوَضْعِيَّاتُ التَّعَلُّمِيَّةُ", term:"وَضْعِيَّةُ بِنَاءِ التَّعَلُّمَاتِ", def:"وَضْعِيَّةٌ دِيدَاكْتِيكِيَّةٌ بَسِيطَةٌ تَسْتَهْدِفُ إِرْسَاءَ مَوْرِدٍ مَعْرِفِيٍّ أَوْ مَهَارِيٍّ جَدِيدٍ لَدَى الْمُتَعَلِّمِ بِشَكْلٍ مُنَظَّمٍ وَمُتَدَرِّجٍ.", rule:"التوظيف الصفي: تُشَكِّلُ صُلْبَ الْحِصَّةِ التَّعْلِيمِيَّةِ الْيَوْمِيَّةِ، حَيْثُ يُوَجِّهُ الْأُسْتَاذُ التَّلَامِيذَ لِاسْتِخْلَاصِ الْقَوَاعِدِ وَالْمَفَاهِيمِ مِنْ خِلَالِ سَنَدَاتٍ وَأَنْشِطَةٍ مُحَدَّدَةٍ." },
+      { id:"p-17", year:"p", symbol:"Integration Situation", axis:"الْهَنْدَسَةُ البِيدَاغُوجِيَّةُ وَالْوَضْعِيَّاتُ التَّعَلُّمِيَّةُ", term:"الْوَضْعِيَّةُ الْإِدْمَاجِيَّةُ", def:"وَضْعِيَّةٌ مُرَكَّبَةٌ تَتَطَلَّبُ مِنَ الْمُتَعَلِّمِ الرَّبْطَ وَالتَّوْلِيفَ بَيْنَ مَجْمُوعَةٍ مِنَ الْمَوَارِدِ الْمُكْتَسَبَةِ سَابِقًا لِحَلِّ مُشْكِلَةٍ جَدِيدَةٍ تَنْتَمِي إِلَى عَائِلَةِ وَضْعِيَّاتٍ.", rule:"التوظيف الصفي: تُبَرْمَجُ فِي نِهَايَةِ الْمَقْطَعِ لِتَدْرِيبِ الْمُتَعَلِّمِ عَلَى تَجْنِيدِ مَعَارِفِهِ بِشَكْلٍ مُنْدَمِجٍ، وَيُتْرَكُ لَهُ فِيهَا الْعَمَلُ الْفَرْدِيُّ لِإِثْبَاتِ تَمَلُّكِهِ لِلْكَفَاءَةِ." },
+      { id:"p-18", year:"p", symbol:"Pedagogy of Integration", axis:"الْهَنْدَسَةُ البِيدَاغُوجِيَّةُ وَالْوَضْعِيَّاتُ التَّعَلُّمِيَّةُ", term:"بِيدَاغُوجْيَا الْإِدْمَاجِ", def:"مُقَارَبَةٌ تَرْبَوِيَّةٌ تَهْدِفُ إِلَى جَعْلِ الْمُتَعَلِّمِ قَادِرًا عَلَى تَعْبِئَةِ مُكْتَسَبَاتِهِ الْمُجَزَّأَةِ وَتَوْظِيفِهَا بِشَكْلٍ مُتَنَاسِقٍ لِمُوَاجَهَةِ وَضْعِيَّاتٍ حَيَاتِيَّةٍ دَالَّةٍ.", rule:"التوظيف الصفي: تُطَبَّقُ بِتَخْصِيصِ أَسَابِيعَ أَوْ حِصَصٍ لِلْإِدْمَاجِ، يَتَجَاوَزُ فِيهَا الْمُعَلِّمُ التَّمَارِينَ الْآلِيَّةَ إِلَى مَهَامَّ مَفْتُوحَةٍ تَتَطَلَّبُ التَّحْلِيلَ وَالتَّرْكِيبَ." },
+      { id:"p-19", year:"p", symbol:"Cognitive & Methodological Resources", axis:"الْهَنْدَسَةُ البِيدَاغُوجِيَّةُ وَالْوَضْعِيَّاتُ التَّعَلُّمِيَّةُ", term:"الْمَوَارِدُ الْمَعْرِفِيَّةُ وَالْمَنْهَجِيَّةُ", def:"مَجْمُوعُ الْمَعَارِفِ، وَالْمَهَارَاتِ، وَالْقُدْرَاتِ، وَالْمَوَاقِفِ الَّتِي يَكْتَسِبُهَا الْمُتَعَلِّمُ وَيُخَزِّنُهَا لِيُجَنِّدَهَا عِنْدَ الْحَاجَةِ لِحَلِّ وَضْعِيَّةٍ مُشْكِلَةٍ.", rule:"التوظيف الصفي: يَحْرِصُ الْأُسْتَاذُ عَلَى إِرْسَائِهَا بِوُضُوحٍ وَدِقَّةٍ خِلَالَ حِصَصِ الْبِنَاءِ، مَعَ تَدْرِيبِ الْمُتَعَلِّمِينَ عَلَى كَيْفِيَّةِ اسْتِدْعَائِهَا فِي السِّيَاقِ الْمُنَاسِبِ." },
+      { id:"p-20", year:"p", symbol:"Support Material & Instruction", axis:"الْهَنْدَسَةُ البِيدَاغُوجِيَّةُ وَالْوَضْعِيَّاتُ التَّعَلُّمِيَّةُ", term:"السَّنَدُ وَالتَّعْلِيمَةُ", def:"السَّنَدُ هُوَ الْحَامِلُ الْمَادِّيُّ (نَصٌّ، صُورَةٌ، جَدْوَلٌ، خَرِيطَةٌ) الَّذِي يُقَدَّمُ لِلْمُتَعَلِّمِ، أَمَّا التَّعْلِيمَةُ فَهِيَ الْأَمْرُ أَوِ السُّؤَالُ الْمُحَدِّدُ لِلْمَهَمَّةِ الْمَطْلُوبَةِ مِنْهُ.", rule:"التوظيف الصفي: يَخْتَارُ الْمُعَلِّمُ سَنَدَاتٍ وَاضِحَةً وَمُشَوِّقَةً تُنَاسِبُ مُسْتَوَى التَّلَامِيذِ، وَيَصُوغُ تَعْلِيمَاتٍ دَقِيقَةً خَالِيَةً مِنَ الْغُمُوضِ لِضَمَانِ فَهْمِ الْمَطْلُوبِ." },
+      { id:"p-21", year:"p", symbol:"Didactics", axis:"الدِّيدَاكْتِيكُ وَطَرَائِقُ التَّدْرِيسِ النَّشِطَةِ", term:"الدِّيدَاكْتِيكُ (التَّعْلِيمِيَّةُ)", def:"عِلْمٌ يَهْتَمُّ بِدِرَاسَةِ عَمَلِيَّاتِ التَّعْلِيمِ وَالتَّعَلُّمِ مِنْ حَيْثُ الْمُحْتَوَى الْمَعْرِفِيُّ، وَطَرَائِقُ تَبْلِيغِهِ، وَصُعُوبَاتُ اكْتِسَابِهِ فِي مَادَّةٍ دِرَاسِيَّةٍ مُحَدَّدَةٍ.", rule:"التوظيف الصفي: يُوَظِّفُهُ الْأُسْتَاذُ لِتَكْيِيفِ الْمَعْرِفَةِ الْعَالِمَةِ وَتَبْسِيطِهَا لِتُصْبِحَ قَابِلَةً لِلتَّعَلُّمِ، مَعَ مُرَاعَاةِ خُصُوصِيَّاتِ الْمَادَّةِ وَعُمْرِ الْمُتَعَلِّمِينَ." },
+      { id:"p-22", year:"p", symbol:"Didactic Triangle", axis:"الدِّيدَاكْتِيكُ وَطَرَائِقُ التَّدْرِيسِ النَّشِطَةِ", term:"الْمُثَلَّثُ الدِّيدَاكْتِيكِيُّ", def:"نَمُوذَجٌ نَظَرِيٌّ يُمَثِّلُ التَّفَاعُلَ الدِّينَامِيكِيَّ بَيْنَ الْأَقْطَابِ الثَّلَاثَةِ لِلْعَمَلِيَّةِ التَّعْلِيمِيَّةِ: الْمُعَلِّمِ، وَالْمُتَعَلِّمِ، وَالْمَعْرِفَةِ.", rule:"التوظيف الصفي: يَسْتَحْضِرُهُ الْأُسْتَاذُ لِتَحْقِيقِ التَّوَازُنِ فِي الْقِسْمِ، فَلَا يَطْغَى جَانِبُ الْمَعْرِفَةِ أَوِ الْمُعَلِّمِ عَلَى حِسَابِ نَشَاطِ الْمُتَعَلِّمِ وَتَفَاعُلِهِ." },
+      { id:"p-23", year:"p", symbol:"Didactic Transposition", axis:"الدِّيدَاكْتِيكُ وَطَرَائِقُ التَّدْرِيسِ النَّشِطَةِ", term:"النَّقْلُ الدِّيدَاكْتِيكِيُّ", def:"مَجْمُوعُ التَّحْوِيلَاتِ الَّتِي تَطْرَأُ عَلَى الْمَعْرِفَةِ الْعَالِمَةِ لِتُصْبِحَ مَعْرِفَةً قَابِلَةً لِلتَّدْرِيسِ فِي الْمَنَاهِجِ، ثُمَّ مَعْرِفَةً مُدَرَّسَةً فِي الْقِسْمِ، فَمَعْرِفَةً مُكْتَسَبَةً.", rule:"التوظيف الصفي: يُمَارِسُهُ الْمُعَلِّمُ عِنْدَ إِعْدَادِ مُذَكِّرَةِ الدَّرْسِ، بِانْتِقَاءِ الْأَمْثِلَةِ وَالْوَسَائِلِ الَّتِي تُقَرِّبُ الْمَفَاهِيمَ الْمُجَرَّدَةَ إِلَى أَذْهَانِ التَّلَامِيذِ دُونَ إِخْلَالٍ بِالدِّقَّةِ الْعِلْمِيَّةِ." },
+      { id:"p-24", year:"p", symbol:"Didactic Contract", axis:"الدِّيدَاكْتِيكُ وَطَرَائِقُ التَّدْرِيسِ النَّشِطَةِ", term:"التَّعَاقُدُ الدِّيدَاكْتِيكِيُّ", def:"مَجْمُوعُ الْقَوَاعِدِ وَالِالْتِزَامَاتِ الضِّمْنِيَّةِ أَوِ الصَّرِيحَةِ الَّتِي تُحَدِّدُ أَدْوَارَ وَمَسْؤُولِيَّاتِ كُلٍّ مِنَ الْمُعَلِّمِ وَالْمُتَعَلِّمِ إِزَاءَ الْمَعْرِفَةِ.", rule:"التوظيف الصفي: يُرْسِيهِ الْأُسْتَاذُ مُنْذُ بِدَايَةِ السَّنَةِ بِتَوْضِيحِ قَوَاعِدِ الْعَمَلِ، وَأَسَالِيبِ التَّقْوِيمِ، وَمَا هُوَ مُتَوَقَّعٌ مِنَ التَّلْمِيذِ مِمَّا يَحُدُّ مِنْ سُوءِ الْفَهْمِ الصَّفِّيِّ." },
+      { id:"p-25", year:"p", symbol:"Epistemological Obstacle", axis:"الدِّيدَاكْتِيكُ وَطَرَائِقُ التَّدْرِيسِ النَّشِطَةِ", term:"الْعَائِقُ الْإِبِسْتِمُولُوجِيُّ", def:"صُعُوبَةٌ مَعْرِفِيَّةٌ نَاتِجَةٌ عَنْ تَمَثُّلَاتٍ سَابِقَةٍ أَوْ مَفَاهِيمَ خَاطِئَةٍ رَاسِخَةٍ فِي ذِهْنِ الْمُتَعَلِّمِ، تَحُولُ دُونَ اكْتِسَابِهِ لِلْمَعْرِفَةِ الْعِلْمِيَّةِ الصَّحِيحَةِ.", rule:"التوظيف الصفي: يَكْشِفُ عَنْهُ الْمُعَلِّمُ عَبْرَ التَّقْوِيمِ التَّشْخِيصِيِّ، ثُمَّ يَبْنِي وَضْعِيَّاتٍ تُثْبِتُ قُصُورَ التَّمَثُّلِ الْخَاطِئِ لِتَصْحِيحِهِ وَإِحْلَالِ الْمَفْهُومِ الْعِلْمِيِّ مَحَلَّهُ." },
+      { id:"p-26", year:"p", symbol:"Differentiated Pedagogy", axis:"الدِّيدَاكْتِيكُ وَطَرَائِقُ التَّدْرِيسِ النَّشِطَةِ", term:"الْبِيدَاغُوجْيَا الْفَارِقِيَّةُ", def:"مُقَارَبَةٌ تَرْبَوِيَّةٌ تَعْتَرِفُ بِالْفُرُوقِ الْفَرْدِيَّةِ بَيْنَ الْمُتَعَلِّمِينَ فِي الْوَتِيرَةِ، وَالذَّكَاءَاتِ، وَأَنْمَاطِ التَّعَلُّمِ، وَتُكَيِّفُ التَّدْرِيسَ وَفْقَ حَاجَاتِ كُلِّ فِئَةٍ.", rule:"التوظيف الصفي: يُطَبِّقُهَا الْمُعَلِّمُ بِتَنْوِيعِ الطَّرَائِقِ وَالْوَسَائِلِ، وَتَقْسِيمِ الْقِسْمِ إِلَى أَفْوَاجٍ مُتَجَانِسَةٍ أَوْ غَيْرِ مُتَجَانِسَةٍ، وَتَقْدِيمِ أَنْشِطَةٍ مُتَدَرِّجَةِ الصُّعُوبَةِ." },
+      { id:"p-27", year:"p", symbol:"Project-Based Pedagogy", axis:"الدِّيدَاكْتِيكُ وَطَرَائِقُ التَّدْرِيسِ النَّشِطَةِ", term:"بِيدَاغُوجْيَا الْمَشْرُوعِ", def:"اسْتِرَاتِيجِيَّةٌ تَعْلِيمِيَّةٌ تَقُومُ عَلَى تَكْلِيفِ الْمُتَعَلِّمِينَ بِإِنْجَازِ عَمَلٍ مَلْمُوسٍ وَهَادِفٍ ضِمْنَ فَرِيقٍ، يَمُرُّ بِمَرَاحِلِ التَّخْطِيطِ وَالتَّنْفِيذِ وَالتَّقْوِيمِ.", rule:"التوظيف الصفي: تُفَعَّلُ عَبْرَ الْمَشَارِيعِ البِيدَاغُوجِيَّةِ الْمُرَافِقَةِ لِلْمَقَاطِعِ التَّعَلُّمِيَّةِ مِثْلَ: إِنْجَازِ مَجَلَّةٍ حَائِطِيَّةٍ أَوْ بَحْثٍ بَيْنِيٍّ لِتَنْمِيَةِ رُوحِ الْمُبَادَرَةِ وَالتَّعَاوُنِ." },
+      { id:"p-28", year:"p", symbol:"Pedagogy of Error", axis:"الدِّيدَاكْتِيكُ وَطَرَائِقُ التَّدْرِيسِ النَّشِطَةِ", term:"بِيدَاغُوجْيَا الْخَطَأِ", def:"تَصَوُّرٌ مَنْهَجِيٌّ يَعْتَبِرُ خَطَأَ الْمُتَعَلِّمِ جُزْءًا طَبِيعِيًّا وَضَرُورِيًّا مِنْ سَيْرُورَةِ التَّعَلُّمِ، وَمُؤَشِّرًا دَالًّا عَلَى طَرِيقَةِ تَفْكِيرِهِ، لَا ذَنْبًا يُعَاقَبُ عَلَيْهِ.", rule:"التوظيف الصفي: يَسْتَثْمِرُ الْمُعَلِّمُ أَخْطَاءَ التَّلَامِيذِ بِتَحْلِيلِ مَصْدَرِهَا (مَعْرِفِيٍّ، مَنْهَجِيٍّ، أَوْ تَوَاصُلِيٍّ)، وَجَعْلِهَا مُنْطَلَقًا لِلنَّقَاشِ وَالتَّصْحِيحِ الذَّاتِيِّ." },
+      { id:"p-29", year:"p", symbol:"Play-Based Pedagogy", axis:"الدِّيدَاكْتِيكُ وَطَرَائِقُ التَّدْرِيسِ النَّشِطَةِ", term:"بِيدَاغُوجْيَا اللَّعِبِ", def:"تَوْظِيفُ الْأَلْعَابِ التَّرْبَوِيَّةِ الْمُوَجَّهَةِ كَوَسِيطٍ دِيدَاكْتِيكِيٍّ لِإِكْسَابِ الْمُتَعَلِّمِينَ مَعَارِفَ وَمَهَارَاتٍ فِي جَوٍّ مِنَ الْمُتْعَةِ وَالتَّنَافُسِ الْإِيجَابِيِّ.", rule:"التوظيف الصفي: تُعْتَمَدُ بِكَثْرَةٍ فِي التَّعْلِيمِ الِابْتِدَائِيِّ لِتَثْبِيتِ الْحُرُوفِ وَالْحِسَابِ وَتَنْمِيَةِ الْحِسِّ الْحَرَكِيِّ وَالِاجْتِمَاعِيِّ دُونَ إِشْعَارِ الطِّفْلِ بِالْمَلَلِ." },
+      { id:"p-30", year:"p", symbol:"Active Learning", axis:"الدِّيدَاكْتِيكُ وَطَرَائِقُ التَّدْرِيسِ النَّشِطَةِ", term:"التَّعَلُّمُ النَّشِطُ", def:"فَلْسَفَةٌ تَرْبَوِيَّةٌ تَعْتَمِدُ عَلَى إِشْرَاكِ الْمُتَعَلِّمِ إِيجَابِيًّا فِي بِنَاءِ مَعْرِفَتِهِ مِنْ خِلَالِ الْبَحْثِ وَالتَّجْرِيبِ وَالْحِوَارِ وَحَلِّ الْمُشْكِلَاتِ.", rule:"التوظيف الصفي: يُطَبِّقُهُ الْأُسْتَاذُ بِتَقْلِيصِ زَمَنِ الْإِلْقَاءِ، وَاسْتِخْدَامِ اسْتِرَاتِيجِيَّاتِ الْعَصْفِ الذِّهْنِيِّ، وَالتَّعَلُّمِ التَّعَاوُنِيِّ، وَلَعِبِ الْأَدْوَارِ." },
+      { id:"p-31", year:"p", symbol:"Diagnostic Assessment", axis:"التَّقْوِيمُ التَّرْبَوِيُّ وَالْمُعَالَجَةُ البِيدَاغُوجِيَّةُ", term:"التَّقْوِيمُ التَّشْخِيصِيُّ", def:"إِجْرَاءٌ تَقْوِيمِيٌّ يُنْجَزُ فِي بِدَايَةِ السَّنَةِ الدِّرَاسِيَّةِ أَوِ الْمَقْطَعِ التَّعَلُّمِيِّ لِفَحْصِ الْمُكْتَسَبَاتِ الْقَبْلِيَّةِ لِلْمُتَعَلِّمِينَ وَرَصْدِ ثَغَرَاتِهِمْ.", rule:"التوظيف الصفي: يَعْتَمِدُهُ الْأُسْتَاذُ لِتَحْدِيدِ نُقْطَةِ الِانْطِلَاقِ الْفِعْلِيَّةِ لِلدُّرُوسِ، وَبَرْمَجَةِ أَنْشِطَةِ الْمُرَاجَعَةِ وَالِاسْتِدْرَاكِ قَبْلَ الشُّرُوعِ فِي التَّعَلُّمَاتِ الْجَدِيدَةِ." },
+      { id:"p-32", year:"p", symbol:"Formative Assessment", axis:"التَّقْوِيمُ التَّرْبَوِيُّ وَالْمُعَالَجَةُ البِيدَاغُوجِيَّةُ", term:"التَّقْوِيمُ التَّكْوِينِيُّ", def:"تَقْوِيمٌ مُسْتَمِرٌّ يُرَافِقُ سَيْرُورَةَ التَّعَلُّمِ يَوْمِيًّا، وَيَهْدِفُ إِلَى تَتَبُّعِ مَدَى تَقَدُّمِ الْمُتَعَلِّمِ وَتَعْدِيلِ مَسَارِ التَّدْرِيسِ فِي الْوَقْتِ الْمُنَاسِبِ.", rule:"التوظيف الصفي: يُمَارَسُ أَثْنَاءَ الْحِصَّةِ عَبْرَ الْمُلَاحَظَةِ الْمُبَاشِرَةِ، وَالْأَسْئِلَةِ الشَّفَهِيَّةِ، وَالتَّمَارِينِ التَّطْبِيقِيَّةِ لِتَقْدِيمِ تَغْذِيَةٍ رَاجِعَةٍ فَوْرِيَّةٍ." },
+      { id:"p-33", year:"p", symbol:"Summative / Certificative Assessment", axis:"التَّقْوِيمُ التَّرْبَوِيُّ وَالْمُعَالَجَةُ البِيدَاغُوجِيَّةُ", term:"التَّقْوِيمُ التَّحْصِيلِيُّ (الْإِشْهَادِيُّ)", def:"تَقْوِيمٌ يُجْرَى فِي نِهَايَةِ فَصْلٍ أَوْ سَنَةٍ أَوْ طَوْرٍ تَعْلِيمِيٍّ لِقِيَاسِ مَدَى تَحَقُّقِ الْكَفَاءَاتِ الْخِتَامِيَّةِ وَاتِّخَاذِ قَرَارَاتِ الِانْتِقَالِ أَوِ النَّجَاحِ.", rule:"التوظيف الصفي: يُجَسَّدُ فِي الِاخْتِبَارَاتِ الْفَصْلِيَّةِ وَالِامْتِحَانَاتِ الرَّسْمِيَّةِ، حَيْثُ تُصَمَّمُ مَوَاضِيعُهُ وَفْقَ جَدَاوِلِ مُوَاصَفَاتٍ تَقِيسُ الْفَهْمَ وَالْإِدْمَاجَ." },
+      { id:"p-34", year:"p", symbol:"Self & Peer Assessment", axis:"التَّقْوِيمُ التَّرْبَوِيُّ وَالْمُعَالَجَةُ البِيدَاغُوجِيَّةُ", term:"التَّقْوِيمُ الذَّاتِيُّ وَالتَّبَادُلِيُّ", def:"إِشْرَاكُ الْمُتَعَلِّمِ فِي تَقْوِيمِ إِنْجَازَاتِهِ الشَّخْصِيَّةِ أَوْ إِنْجَازَاتِ زُمَلَائِهِ بِالِاعْتِمَادِ عَلَى شَبَكَةِ مَعَايِيرَ وَمُؤَشِّرَاتٍ مُحَدَّدَةٍ مَعَ الْمُعَلِّمِ.", rule:"التوظيف الصفي: يُفَعِّلُهُ الْأُسْتَاذُ فِي حِصَصِ التَّعْبِيرِ وَالْإِدْمَاجِ لِتَنْمِيَةِ الْوَعْيِ الْمَعْرِفِيِّ لَدَى التَّلْمِيذِ وَتَعْوِيدِهِ عَلَى النَّقْدِ الْبَنَّاءِ." },
+      { id:"p-35", year:"p", symbol:"Criteria and Indicators", axis:"التَّقْوِيمُ التَّرْبَوِيُّ وَالْمُعَالَجَةُ البِيدَاغُوجِيَّةُ", term:"الْمَعَايِيرُ وَالْمُؤَشِّرَاتُ", def:"الْمِعْيَارُ هُوَ الصِّفَةُ الْعَامَّةُ الَّتِي نَحْكُمُ بِهَا عَلَى جَوْدَةِ الْإِنْجَازِ (كَالْوَجَاهَةِ وَالِانْسِجَامِ)، أَمَّا الْمُؤَشِّرُ فَهُوَ الْعَلَامَةُ الْمَلْمُوسَةُ الْقَابِلَةُ لِلْمُلَاحَظَةِ وَالْقِيَاسِ.", rule:"التوظيف الصفي: يَبْنِي بِهِمَا الْمُعَلِّمُ شَبَكَاتِ التَّصْحِيحِ لِضَمَانِ الْمَوْضُوعِيَّةِ وَالْعَدَالَةِ فِي تَنْقِيطِ إِنْتَاجَاتِ الْمُتَعَلِّمِينَ، خَاصَّةً فِي الْوَضْعِيَّاتِ الْإِدْمَاجِيَّةِ." },
+      { id:"p-36", year:"p", symbol:"Pedagogical Remediation", axis:"التَّقْوِيمُ التَّرْبَوِيُّ وَالْمُعَالَجَةُ البِيدَاغُوجِيَّةُ", term:"الْمُعَالَجَةُ البِيدَاغُوجِيَّةُ", def:"عَمَلِيَّةٌ تَرْبَوِيَّةٌ عِلَاجِيَّةٌ تَلِي التَّقْوِيمَ، تَسْتَهْدِفُ تَجَاوُزَ الصُّعُوبَاتِ وَالنَّقَائِصِ الَّتِي ظَهَرَتْ لَدَى بَعْضِ الْمُتَعَلِّمِينَ قَبْلَ تَرَاكُمِهَا.", rule:"التوظيف الصفي: تُنَظَّمُ فِي حِصَصٍ مُخَصَّصَةٍ، حَيْثُ يُفَوَّجُ التَّلَامِيذُ حَسَبَ نَوْعِ الصُّعُوبَةِ، وَتُقَدَّمُ لَهُمْ أَنْشِطَةٌ بَدِيلَةٌ تُعَالِجُ أَسْبَابَ التَّعَثُّرِ بِدِقَّةٍ." },
+      { id:"p-37", year:"p", symbol:"Feedback", axis:"التَّقْوِيمُ التَّرْبَوِيُّ وَالْمُعَالَجَةُ البِيدَاغُوجِيَّةُ", term:"التَّغْذِيَةُ الرَّاجِعَةُ", def:"الْمَعْلُومَاتُ وَالتَّوْجِيهَاتُ الَّتِي يُقَدِّمُهَا الْمُعَلِّمُ لِلْمُتَعَلِّمِ حَوْلَ أَدَائِهِ لِتَعْزِيزِ الصَّوَابِ وَتَصْحِيحِ الْمَسَارِ بِشَكْلٍ بَنَّاءٍ.", rule:"التوظيف الصفي: يَحْرِصُ الْأُسْتَاذُ عَلَى أَنْ تَكُونَ التَّغْذِيَةُ الرَّاجِعَةُ فَوْرِيَّةً وَمُحَفِّزَةً وَتَشْرَحُ لِلتَّلْمِيذِ كَيْفِيَّةَ التَّحْسِينِ بَدَلَ الِاكْتِفَاءِ بِكَلِمَةِ «صَحِيحٌ» أَوْ «خَطَأٌ»." },
+      { id:"p-38", year:"p", symbol:"Table of Specifications", axis:"التَّقْوِيمُ التَّرْبَوِيُّ وَالْمُعَالَجَةُ البِيدَاغُوجِيَّةُ", term:"جَدْوَلُ الْمُوَاصَفَاتِ", def:"مُخَطَّطٌ تَقْوِيمِيٌّ يَرْبِطُ بَيْنَ مُحْتَوَى الْمَادَّةِ الدِّرَاسِيَّةِ وَمُسْتَوَيَاتِ التَّفْكِيرِ الْمَطْلُوبَةِ (فَهْمٌ، تَطْبِيقٌ، تَحْلِيلٌ) مَعَ تَحْدِيدِ الْأَوْزَانِ النِّسْبِيَّةِ.", rule:"التوظيف الصفي: يُعْتَمَدُ عِنْدَ تَصْمِيمِ مَوَاضِيعِ الْفُرُوضِ وَالِاخْتِبَارَاتِ لِضَمَانِ شُمُولِيَّتِهَا وَتَوَازُنِهَا وَعَدَالَةِ تَوْزِيعِ الدَّرَجَاتِ." },
+      { id:"p-39", year:"p", symbol:"Constructivism", axis:"النَّظَرِيَّاتُ التَّرْبَوِيَّةُ وَالتَّخْطِيطُ الصَّفِّيُّ", term:"النَّظَرِيَّةُ الْبِنَائِيَّةُ", def:"نَظَرِيَّةٌ تَرَى أَنَّ الْمُتَعَلِّمَ يَبْنِي مَعَارِفَهُ بِنَفْسِهِ نَشِطًا مِنْ خِلَالِ تَفَاعُلِهِ مَعَ الْمُحِيطِ، وَمُوَازَنَةِ مُكْتَسَبَاتِهِ السَّابِقَةِ مَعَ الْخِبْرَاتِ الْجَدِيدَةِ.", rule:"التوظيف الصفي: تُوَظَّفُ بِتَصْمِيمِ أَنْشِطَةٍ اسْتِكْشَافِيَّةٍ تَسْمَحُ لِلتَّلْمِيذِ بِالْمُلَاحَظَةِ وَالتَّجْرِيبِ وَالِاسْتِنْتَاجِ الذَّاتِيِّ قَبْلَ تَقْدِيمِ الْخُلَاصَةِ النَّظَرِيَّةِ." },
+      { id:"p-40", year:"p", symbol:"Socio-Constructivism", axis:"النَّظَرِيَّاتُ التَّرْبَوِيَّةُ وَالتَّخْطِيطُ الصَّفِّيُّ", term:"النَّظَرِيَّةُ السُّوسُيُوبِنَائِيَّةُ", def:"امْتِدَادٌ لِلْبِنَائِيَّةِ يُؤَكِّدُ عَلَى أَنَّ التَّعَلُّمَ يَتَحَقَّقُ بِشَكْلٍ أَفْضَلَ فِي إِطَارٍ اجْتِمَاعِيٍّ عَبْرَ التَّفَاعُلِ وَالْحِوَارِ وَالتَّعَاوُنِ مَعَ الْأَقْرَانِ وَالْمُعَلِّمِ.", rule:"التوظيف الصفي: تُفَعَّلُ عَبْرَ الْعَمَلِ بِالْأَفْوَاجِ الصَّغِيرَةِ، وَالْمُنَاقَشَاتِ الصَّفِّيَّةِ، وَتَبَادُلِ الْآرَاءِ لِحَلِّ الْوَضْعِيَّاتِ الْمُشْكِلَةِ بِشَكْلٍ تَشَارُكِيٍّ." },
+      { id:"p-41", year:"p", symbol:"Zone of Proximal Development (ZPD)", axis:"النَّظَرِيَّاتُ التَّرْبَوِيَّةُ وَالتَّخْطِيطُ الصَّفِّيُّ", term:"مِنْطَقَةُ النُّمُوِّ الْقَرِيبِ", def:"الْفَارِقُ بَيْنَ مَا يَسْتَطِيعُ الْمُتَعَلِّمُ إِنْجَازَهُ بِمُفْرَدِهِ، وَمَا يُمْكِنُهُ تَحْقِيقُهُ بِمُسَاعَدَةِ وَتَوْجِيهِ الْمُعَلِّمِ أَوْ زَمِيلٍ أَكْثَرَ خِبْرَةً.", rule:"التوظيف الصفي: يَسْتَثْمِرُهَا الْأُسْتَاذُ بِتَقْدِيمِ دَعْمٍ مُتَدَرِّجٍ (السَّقَالَاتُ التَّعْلِيمِيَّةُ) يَتَنَاقَصُ تِلْقَائِيًّا كُلَّمَا زَادَتِ اسْتِقْلَالِيَّةُ الْمُتَعَلِّمِ وَتَمَكُّنُهُ مِنَ الْمَهَارَةِ." },
+      { id:"p-42", year:"p", symbol:"Lesson Plan / Pedagogical Sheet", axis:"النَّظَرِيَّاتُ التَّرْبَوِيَّةُ وَالتَّخْطِيطُ الصَّفِّيُّ", term:"الْمُذَكِّرَةُ البِيدَاغُوجِيَّةُ", def:"وَثِيقَةٌ تَحْضِيرِيَّةٌ يُعِدُّهَا الْأُسْتَاذُ قَبْلَ الْحِصَّةِ تُحَدِّدُ الْأَهْدَافَ التَّعَلُّمِيَّةَ، وَسَيْرُورَةَ الْحِصَّةِ، وَالْأَنْشِطَةَ، وَالْوَسَائِلَ، وَالتَّوْقِيتَ الْمُخَصَّصَ لِكُلِّ مَرْحَلَةٍ.", rule:"التوظيف الصفي: تُمَثِّلُ خَارِطَةَ الطَّرِيقِ لِتَسْيِيرِ الْحِصَّةِ بِفَعَالِيَّةٍ وَانْضِبَاطٍ زَمَنِيٍّ، وَتُجَنِّبُ الْمُعَلِّمَ الِارْتِجَالَ وَالتَّشَتُّتَ أَثْنَاءَ التَّدْرِيسِ." },
+      { id:"p-43", year:"p", symbol:"Annual Learning Progression", axis:"النَّظَرِيَّاتُ التَّرْبَوِيَّةُ وَالتَّخْطِيطُ الصَّفِّيُّ", term:"التَّدَرُّجُ السَّنَوِيُّ لِلتَّعَلُّمَاتِ", def:"مُخَطَّطٌ زَمَنِيٌّ رَسْمِيٌّ يُنَظِّمُ تَسَلْسُلَ الْمَقَاطِعِ وَالْمَوَارِدِ التَّعَلُّمِيَّةِ عَلَى مَدَارِ أَسَابِيعِ السَّنَةِ الدِّرَاسِيَّةِ بِمَا يَضْمَنُ إِنْهَاءَ الْمِنْهَاجِ بِتَوَازُنٍ.", rule:"التوظيف الصفي: يَلْتَزِمُ بِهِ الْأُسْتَاذُ لِضَبْطِ إِيقَاعِ تَقَدُّمِهِ فِي الدُّرُوسِ، وَالتَّنْسِيقِ مَعَ زُمَلَائِهِ فِي نَفْسِ الْمُسْتَوَى لِتَوْحِيدِ فَتَرَاتِ التَّقْوِيمِ." },
+      { id:"p-44", year:"p", symbol:"Instructional Media / Teaching Aids", axis:"النَّظَرِيَّاتُ التَّرْبَوِيَّةُ وَالتَّخْطِيطُ الصَّفِّيُّ", term:"الْوَسَائِلُ التَّعْلِيمِيَّةُ", def:"كُلُّ مَا يَسْتَعِينُ بِهِ الْمُعَلِّمُ وَالْمُتَعَلِّمُ مِنْ أَدَوَاتٍ وَأَجْهِزَةٍ وَمَوَادَّ سَمْعِيَّةٍ وَبَصَرِيَّةٍ وَرَقْمِيَّةٍ لِتَسْهِيلِ عَمَلِيَّةِ التَّعْلِيمِ وَتَرْسِيخِ الْمَفَاهِيمِ.", rule:"التوظيف الصفي: تُوَظَّفُ لِجَذْبِ انْتِبَاهِ التَّلَامِيذِ وَتَجْسِيدِ الْمَفَاهِيمِ الْمُجَرَّدَةِ (كَالْخَرَائِطِ، وَالْمُجَسَّمَاتِ، وَالْعُرُوضِ الرَّقْمِيَّةِ التَّفَاعُلِيَّةِ)." },
+      { id:"p-45", year:"p", symbol:"Cognitive Skills", axis:"مَهَارَاتُ الْقَرْنِ الْحَادِي وَالْعِشْرِينَ وَالرَّقْمَنَةُ التَّرْبَوِيَّةُ", term:"الْمَهَارَاتُ الْمَعْرِفِيَّةُ", def:"الْقُدْرَاتُ الْعَقْلِيَّةُ الْمُتَعَلِّقَةُ بِالْفَهْمِ، وَالتَّحْلِيلِ، وَالتَّرْكِيبِ، وَالِاسْتِدْلَالِ، وَالتَّفْكِيرِ النَّقْدِيِّ وَالْإِبْدَاعِيِّ.", rule:"التوظيف الصفي: تُنَمَّى عَبْرَ طَرْحِ أَسْئِلَةٍ مَفْتُوحَةٍ تُحَاكِي مُسْتَوَيَاتِ بْلُومَ الْعُلْيَا، وَتَكْلِيفِ الْمُتَعَلِّمِينَ بِحَلِّ مُشْكِلَاتٍ غَيْرِ مَأْلُوفَةٍ." },
+      { id:"p-46", year:"p", symbol:"Affective Skills", axis:"مَهَارَاتُ الْقَرْنِ الْحَادِي وَالْعِشْرِينَ وَالرَّقْمَنَةُ التَّرْبَوِيَّةُ", term:"الْمَهَارَاتُ الْوِجْدَانِيَّةُ", def:"الْمَجَالُ الْمُتَعَلِّقُ بِالْمَشَاعِرِ، وَالِاتِّجَاهَاتِ، وَالْقِيَمِ، وَالدَّافِعِيَّةِ، وَتَقْدِيرِ الذَّاتِ، وَالتَّعَاطُفِ مَعَ الْآخَرِينَ.", rule:"التوظيف الصفي: تُعَزَّزُ مِنْ خِلَالِ إِشْرَاكِ التَّلَامِيذِ فِي مَنَاقَشَاتٍ قِيَمِيَّةٍ وَمُحَفِّزَةٍ، وَبِنَاءِ مُنَاخٍ صَفِّيٍّ آمِنٍ وَدَاعِمٍ." },
+      { id:"p-47", year:"p", symbol:"Psychomotor Skills", axis:"مَهَارَاتُ الْقَرْنِ الْحَادِي وَالْعِشْرِينَ وَالرَّقْمَنَةُ التَّرْبَوِيَّةُ", term:"الْمَهَارَاتُ الْحِسْحَرَكِيَّةُ", def:"الْقُدْرَاتُ الْمُتَعَلِّقَةُ بِالتَّنَاسُقِ الْحَرَكِيِّ، وَاسْتِخْدَامِ الْأَدَوَاتِ، وَالْأَدَاءِ الْعَمَلِيِّ الدَّقِيقِ، وَالتَّطْبِيقِ الْمَيْدَانِيِّ.", rule:"التوظيف الصفي: تُطَبَّقُ فِي التَّجَارِبِ الْمِخْبَرِيَّةِ، وَالرَّسْمِ، وَالْكِتَابَةِ، وَالْأَنْشِطَةِ الرِّيَاضِيَّةِ وَالْعَمَلِيَّةِ الْمُوَجَّهَةِ." },
+      { id:"p-48", year:"p", symbol:"Critical Thinking", axis:"مَهَارَاتُ الْقَرْنِ الْحَادِي وَالْعِشْرِينَ وَالرَّقْمَنَةُ التَّرْبَوِيَّةُ", term:"التَّفْكِيرُ النَّقْدِيُّ", def:"قُدْرَةُ الْمُتَعَلِّمِ عَلَى فَحْصِ الْمَعْلُومَاتِ وَتَحْلِيلِ الْحُجَجِ وَتَمْيِيزِ الْحَقَائِقِ مِنَ الْآرَاءِ قَبْلَ إِصْدَارِ الْأَحْكَامِ.", rule:"التوظيف الصفي: يُفَعَّلُ عَبْرَ مُنَاقَشَةِ نُصُوصٍ مُتَعَدِّدَةِ وُجُوهِ النَّظَرِ وَدَفْعِ التَّلَامِيذِ لِتَبْرِيرِ إِجَابَاتِهِمْ بِأَدِلَّةٍ مَنْطِقِيَّةٍ." },
+      { id:"p-49", year:"p", symbol:"Self-Directed Learning", axis:"مَهَارَاتُ الْقَرْنِ الْحَادِي وَالْعِشْرِينَ وَالرَّقْمَنَةُ التَّرْبَوِيَّةُ", term:"التَّعَلُّمُ الذَّاتِيُّ", def:"اسْتِقْلَالِيَّةُ الْمُتَعَلِّمِ فِي تَحْدِيدِ حَاجَاتِهِ التَّعَلُّمِيَّةِ، وَالبَحْثِ عَنِ الْمَعْرِفَةِ، وَتَقْوِيمِ تَقَدُّمِهِ دُونَ اعْتِمَادٍ كُلِّيٍّ عَلَى الْمُعَلِّمِ.", rule:"التوظيف الصفي: يُدَرَّبُ عَلَيْهِ التَّلَامِيذُ بِتَكْلِيفِهِمْ بِإِعْدَادِ بُحُوثٍ مَصْدَرِيَّةٍ، وَاسْتِثْمَارِ الْخَرَائِطِ الذِّهْنِيَّةِ، وَالْمُلَخَّصَاتِ الشَّخْصِيَّةِ." },
+      { id:"p-50", year:"p", symbol:"Blended Learning", axis:"مَهَارَاتُ الْقَرْنِ الْحَادِي وَالْعِشْرِينَ وَالرَّقْمَنَةُ التَّرْبَوِيَّةُ", term:"التَّعْلِيمُ الْمُدْمَجُ", def:"نَمَطٌ تَعْلِيمِيٌّ يَجْمَعُ بَيْنَ التَّعْلِيمِ الْحُضُورِيِّ دَاخِلَ الْقِسْمِ وَالتَّعْلِيمِ الرَّقْمِيِّ عَبْرَ الْمِنَصَّاتِ وَالْمَوَارِدِ الْإِلِكْتُرُونِيَّةِ.", rule:"التوظيف الصفي: يُوَظَّفُ بِتَقْدِيمِ سَنَدَاتٍ وَفِيدْيُوهَاتٍ وَتَمَارِينَ تَفَاعُلِيَّةٍ رَقْمِيَّةٍ كَامْتِدَادٍ دَاعِمٍ لِلْحِصَّةِ الْحُضُورِيَّةِ." },
+      { id:"p-51", year:"p", symbol:"Educational Digitalization", axis:"مَهَارَاتُ الْقَرْنِ الْحَادِي وَالْعِشْرِينَ وَالرَّقْمَنَةُ التَّرْبَوِيَّةُ", term:"الرَّقْمَنَةُ التَّرْبَوِيَّةُ", def:"تَوْظِيفُ التِّكْنُولُوجْيَا الرَّقْمِيَّةِ وَالْبَرْمَجِيَّاتِ فِي تَخْطِيطِ التَّدْرِيسِ، وَتَسْيِيرِ التَّقْوِيمِ، وَإِدَارَةِ الْقِسْمِ، وَتَبَادُلِ الْمَوَارِدِ.", rule:"التوظيف الصفي: يُجَسَّدُ فِي اسْتِخْدَامِ الْعُرُوضِ التَّفَاعُلِيَّةِ، وَسِجِلَّاتِ التَّنْقِيطِ الرَّقْمِيَّةِ، وَالِاخْتِبَارَاتِ ذَاتِيَّةِ التَّصْحِيحِ لِتَحْسِينِ الْجَوْدَةِ." },
+      { id:"p-52", year:"p", symbol:"Instructional Scaffolding", axis:"مَهَارَاتُ الْقَرْنِ الْحَادِي وَالْعِشْرِينَ وَالرَّقْمَنَةُ التَّرْبَوِيَّةُ", term:"السَّقَالَاتُ التَّعْلِيمِيَّةُ", def:"دَعْمٌ تَرْبَوِيٌّ مُؤَقَّتٌ وَمُتَدَرِّجٌ يُقَدِّمُهُ الْمُعَلِّمُ لِلْمُتَعَلِّمِ لِتَمْكِينِهِ مِنْ إِنْجَازِ مَهَمَّةٍ صَعْبَةٍ ثُمَّ يُسْحَبُ تَدْرِيجِيًّا.", rule:"التوظيف الصفي: يُطَبَّقُ بِتَقْدِيمِ تَلْمِيحَاتٍ، أَوْ جَدَاوِلَ تَوْجِيهِيَّةٍ، أَوْ نَمَاذِجَ مَحْلُولَةٍ ثُمَّ تَرْكِ الْمُتَعَلِّمِ يَعْمَلُ بِاسْتِقْلَالِيَّةٍ تَامَّةٍ." }
+    ];
+
+    const yearTitles = {
+      "1": { title: "السنة الأولى ثانوي (ج م آ + ج م ع ت) — وفق التدرجات الرسمية" },
+      "2": { title: "السنة الثانية ثانوي (جميع الشعب) — وفق التدرجات الرسمية" },
+      "3": { title: "السنة الثالثة ثانوي (بكالوريا – جميع الشعب) — وفق التدرجات الرسمية" },
+      "h": { title: "رموز واختصارات كتب الحديث عند المحدثين" },
+      "p": { title: "مصطلحات المنهاج التربوي والديداكتيك للأساتذة" }
+    };
+
+    const STORAGE_KEY = "islamic_official_learned_v6";
+    const CUSTOM_KEY = "islamic_official_custom_v3";
+    let learnedSet = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
+    let customItems = JSON.parse(localStorage.getItem(CUSTOM_KEY) || "[]");
+    let activeYear = "all";
+    let onlyUnlearned = false;
+    let fontScale = 1;
+    let currentQuizItem = null;
+    let pendingConfirm = null;
+
+    const contentArea = document.getElementById("contentArea");
+    const emptyState = document.getElementById("emptyState");
+    const searchInput = document.getElementById("searchInput");
+    const progressText = document.getElementById("progressText");
+    const progressFill = document.getElementById("progressFill");
+
+    function getAllData() { return [...glossaryData, ...customItems]; }
+    function saveProgress() { localStorage.setItem(STORAGE_KEY, JSON.stringify([...learnedSet])); updateProgressUI(); }
+    function saveCustomItems() { localStorage.setItem(CUSTOM_KEY, JSON.stringify(customItems)); }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+    }
+
+    function openConfirm(msg, callback) {
+      document.getElementById("confirmMessage").textContent = msg;
+      pendingConfirm = callback;
+      document.getElementById("confirmModal").classList.add("open");
+    }
+
+    function updateProgressUI() {
+      const total = getAllData().length;
+      const done = learnedSet.size;
+      progressText.textContent = `${done} / ${total}`;
+      progressFill.style.width = `${total ? Math.round((done / total) * 100) : 0}%`;
+    }
+
+    function render() {
+      const q = searchInput.value.trim().toLowerCase();
+      const filtered = getAllData().filter(item => {
+        if (activeYear !== "all" && item.year !== activeYear) return false;
+        if (onlyUnlearned && learnedSet.has(item.id)) return false;
+        if (!q) return true;
+        return (
+          item.term.toLowerCase().includes(q) ||
+          item.def.toLowerCase().includes(q) ||
+          item.rule.toLowerCase().includes(q) ||
+          item.axis.toLowerCase().includes(q) ||
+          (item.symbol && item.symbol.toLowerCase().includes(q))
+        );
+      });
+
+      contentArea.innerHTML = "";
+      if (filtered.length === 0) { emptyState.style.display = "block"; return; }
+      emptyState.style.display = "none";
+
+      const years = activeYear === "all" ? ["1", "2", "3", "h", "p"] : [activeYear];
+      years.forEach(yr => {
+        const items = filtered.filter(i => i.year === yr);
+        if (!items.length) return;
+        const section = document.createElement("section");
+        section.className = "year-section";
+        section.innerHTML = `<div class="year-header y${yr}"><h2>${yearTitles[yr].title}</h2><span>${items.length} بطاقة</span></div>`;
+        const grid = document.createElement("div");
+        grid.className = "grid";
+
+        items.forEach(item => {
+          const isDone = learnedSet.has(item.id);
+          const card = document.createElement("article");
+          card.className = `card y${item.year}${isDone ? " learned" : ""}`;
+          card.innerHTML = `
+            <div class="card-top">
+              <div class="card-meta">
+                <span class="tag y${item.year}">${item.year === "h" ? "رموز المحدثين" : (item.year === "p" ? "مصطلحات المنهاج" : "سنة " + item.year + " ثانوي")}</span>
+                <span class="tag axis">${item.axis}</span>
+                ${item.author ? `<span class="teacher-badge">إضافة: ${item.author}</span>` : ""}
+              </div>
+              <div style="display:flex;gap:5px;align-items:center;">
+                ${item.isCustom ? `<button class="del-btn" data-del="${item.id}">حذف</button>` : ""}
+                <button class="learn-btn${isDone ? " done" : ""}" data-id="${item.id}">${isDone ? "✓ محفوظ" : "تثبيت الحفظ"}</button>
+              </div>
+            </div>
+            <h3>${item.symbol ? `<span class="symbol-badge">${item.symbol}</span>` : ""}${item.term}</h3>
+            <p class="def">${item.def}</p>
+            <div class="rule-box"><strong>الضابط / التوجيه الرسمي:</strong> ${item.rule}</div>
+          `;
+          grid.appendChild(card);
+        });
+        section.appendChild(grid);
+        contentArea.appendChild(section);
+      });
+
+      document.querySelectorAll(".learn-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.id;
+          if (learnedSet.has(id)) learnedSet.delete(id); else learnedSet.add(id);
+          saveProgress(); render();
+        });
+      });
+
+      document.querySelectorAll(".del-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.del;
+          openConfirm("هل تريد حذف هذا المصطلح المُضاف؟", () => {
+            customItems = customItems.filter(i => i.id !== id);
+            learnedSet.delete(id);
+            saveCustomItems(); saveProgress(); render();
+            showToast("تم حذف المصطلح");
+          });
+        });
+      });
+    }
+
+    document.querySelectorAll("#yearTabs .tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#yearTabs .tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeYear = btn.dataset.year;
+        render();
+      });
+    });
+
+    searchInput.addEventListener("input", render);
+
+    document.getElementById("onlyUnlearned").addEventListener("click", (e) => {
+      onlyUnlearned = !onlyUnlearned;
+      e.target.classList.toggle("active", onlyUnlearned);
+      render();
+    });
+
+    document.getElementById("resetProgress").addEventListener("click", () => {
+      openConfirm("هل تريد إعادة تعيين حالة الحفظ لجميع المصطلحات؟", () => {
+        learnedSet.clear(); saveProgress(); render();
+        showToast("تمت إعادة تعيين التقدم");
+      });
+    });
+
+    document.getElementById("fontUp").addEventListener("click", () => {
+      fontScale = Math.min(1.25, +(fontScale + 0.08).toFixed(2));
+      document.documentElement.style.setProperty("--font-scale", fontScale);
+    });
+    document.getElementById("fontDown").addEventListener("click", () => {
+      fontScale = Math.max(0.85, +(fontScale - 0.08).toFixed(2));
+      document.documentElement.style.setProperty("--font-scale", fontScale);
+    });
+
+    // Confirm modal handlers
+    document.getElementById("closeConfirm").addEventListener("click", () => document.getElementById("confirmModal").classList.remove("open"));
+    document.getElementById("confirmNo").addEventListener("click", () => document.getElementById("confirmModal").classList.remove("open"));
+    document.getElementById("confirmYes").addEventListener("click", () => {
+      document.getElementById("confirmModal").classList.remove("open");
+      if (typeof pendingConfirm === "function") { pendingConfirm(); pendingConfirm = null; }
+    });
+
+    // Quiz Modal
+    const quizModal = document.getElementById("quizModal");
+    function loadRandomQuiz() {
+      const all = getAllData();
+      const pool = activeYear === "all" ? all : all.filter(i => i.year === activeYear);
+      const list = pool.length ? pool : all;
+      currentQuizItem = list[Math.floor(Math.random() * list.length)];
+      document.getElementById("quizMeta").textContent = `${currentQuizItem.year === "h" ? "رموز واختصارات المحدثين" : (currentQuizItem.year === "p" ? "مصطلحات المنهاج للأساتذة" : "السنة " + currentQuizItem.year + " ثانوي")} — ${currentQuizItem.axis}`;
+      document.getElementById("quizTerm").innerHTML = currentQuizItem.symbol
+        ? `<span class="symbol-badge">${currentQuizItem.symbol}</span> ما دلالة هذا الرمز عند المحدثين؟`
+        : currentQuizItem.term;
+      const ans = document.getElementById("quizAnswer");
+      ans.innerHTML = `${currentQuizItem.symbol ? `<p><strong>الكتاب / المصطلح:</strong> ${currentQuizItem.term}</p><br>` : ""}<p><strong>التعريف الرسمي:</strong> ${currentQuizItem.def}</p><p style="margin-top:8px;"><strong>الضابط / التوجيه:</strong> ${currentQuizItem.rule}</p>`;
+      ans.classList.remove("show");
+    }
+    document.getElementById("openQuiz").addEventListener("click", () => { loadRandomQuiz(); quizModal.classList.add("open"); });
+    document.getElementById("closeQuiz").addEventListener("click", () => quizModal.classList.remove("open"));
+    quizModal.addEventListener("click", (e) => { if (e.target === quizModal) quizModal.classList.remove("open"); });
+    document.getElementById("revealAnswer").addEventListener("click", () => document.getElementById("quizAnswer").classList.add("show"));
+    document.getElementById("nextQuiz").addEventListener("click", loadRandomQuiz);
+
+    // Teacher Modal
+    const teacherModal = document.getElementById("teacherModal");
+    document.getElementById("openTeacherModal").addEventListener("click", () => teacherModal.classList.add("open"));
+    document.getElementById("closeTeacherModal").addEventListener("click", () => teacherModal.classList.remove("open"));
+    teacherModal.addEventListener("click", (e) => { if (e.target === teacherModal) teacherModal.classList.remove("open"); });
+
+    document.getElementById("teacherForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const item = {
+        id: "c-" + Date.now(),
+        year: document.getElementById("tYear").value,
+        axis: document.getElementById("tAxis").value.trim(),
+        term: document.getElementById("tTerm").value.trim(),
+        symbol: document.getElementById("tSymbol").value.trim(),
+        def: document.getElementById("tDef").value.trim(),
+        rule: document.getElementById("tRule").value.trim(),
+        author: document.getElementById("tAuthor").value.trim(),
+        isCustom: true
+      };
+      if (!item.symbol) delete item.symbol;
+      if (!item.author) delete item.author;
+      customItems.unshift(item);
+      saveCustomItems();
+      e.target.reset();
+      teacherModal.classList.remove("open");
+      updateProgressUI(); render();
+      showToast("تمت إضافة المصطلح وحفظه بنجاح ✓");
+    });
+
+    document.getElementById("exportJsonBtn").addEventListener("click", () => {
+      if (!customItems.length) { showToast("لا توجد إضافات لتصديرها بعد"); return; }
+      const blob = new Blob([JSON.stringify(customItems, null, 2)], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = "teacher_additions_islamic_sciences.json"; a.click();
+      URL.revokeObjectURL(url);
+      showToast("تم تصدير ملف الإضافات (JSON)");
+    });
+
+    document.getElementById("importJsonBtn").addEventListener("click", () => document.getElementById("importFileInput").click());
+    document.getElementById("importFileInput").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (!Array.isArray(parsed)) throw new Error("Invalid");
+          const existing = new Set(customItems.map(i => i.id));
+          let added = 0;
+          parsed.forEach(it => {
+            if (it && it.term && it.def && !existing.has(it.id)) {
+              customItems.push({ ...it, isCustom: true, id: it.id || ("c-" + Date.now() + Math.random()) });
+              added++;
+            }
+          });
+          saveCustomItems(); updateProgressUI(); render();
+          showToast(`تم استيراد ${added} مصطلح بنجاح ✓`);
+        } catch { showToast("تعذّر قراءة ملف JSON"); }
+      };
+      reader.readAsText(file);
+      e.target.value = "";
+    });
+
+    updateProgressUI();
+    render();
+  </script>
+</body>
+</html>
